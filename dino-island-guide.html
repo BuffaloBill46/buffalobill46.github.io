@@ -77,6 +77,7 @@
     <li><a href="#battles">Battles</a></li>
     <li><a href="#market">Marketplace</a></li>
     <li><a href="#daily">Daily check-in, raffle and tasks</a></li>
+    <li><a href="#extras">Profile and extras</a></li>
     <li><a href="#refs">Referrals</a></li>
     <li><a href="#faq">Tips and FAQ</a></li>
   </ol></nav>
@@ -86,9 +87,10 @@
   <ol>
     <li><b>Connect a Solana wallet</b> (Phantom or any Wallet Standard wallet). On a phone, open the game inside your wallet's own browser.</li>
     <li><b>Enter with an invite code.</b> Entry is invite-only. No code? Tap <b>"Match me"</b> and the game pairs you with an active player.</li>
-    <li><b>Meet your Soulbound</b>, your partner dino for good, and open your <b>Starter Pack</b> for your first dino.</li>
+    <li><b>Meet your Soulbound</b>, your partner dino for good, and open your <b>Starter Pack</b>: your first dino, a Common or an Uncommon.</li>
     <li><b>Place your dinos</b> in their home habitat, open crates, and claim your GREEN every day.</li>
   </ol>
+  <p>After you place your first dino, the game offers a <b>free Dino Pack</b> (up to Legendary, no Mythicals) for posting about Dino Island on X, once per island. Keep a little SOL in your wallet too: claiming GREEN costs a Solana network fee of about 0.003 SOL.</p>
   <div class="tip g">Early sign-up opens <b>Mon Dec 14 at 12pm ET</b> at dinoisland.greenlifegame.com. Signing up is free: your wallet holds your spot and you get your own referral code.</div>
 
   <h2 id="island"><span class="num">2</span>Your island</h2>
@@ -117,6 +119,7 @@
     <li><b>All of it streams to your claim.</b> No raids, no jackpots: nobody can take what your island earns.</li>
     <li><b>Claim at least once a day.</b> Each full day you skip after the first lowers your earn rate by 10% (down to 1%). Claim again and it's back to full.</li>
     <li><b>Placed dinos earn; listed dinos don't.</b> A dino on the marketplace earns nothing while it's listed.</li>
+    <li><b>Check it yourself.</b> The <b>Where the money goes</b> screen shows the GREEN mint, Dino Island's earnings vault, the live GREEN price from the pool and every wallet payments go to, with your own claims. The <b>Leaderboard</b> ranks every island by Earn Power, trophies and wins, and shows the whole network's numbers.</li>
   </ul>
   <div class="tip">Earning depends on how much Earn Power everyone has. Nothing in the game is a promise of earnings, and GREEN's price can go up or down.</div>
 
@@ -163,7 +166,7 @@
   <h2 id="boosts"><span class="num">8</span>Boosts</h2>
   <p>Boosts come from Boost Packs. There are two kinds, five rarities each:</p>
   <ul>
-    <li><b>Dino boosts</b> raise one dino's Earn Power by 5% to 25% for 24 hours.</li>
+    <li><b>Dino boosts</b> raise one dino's Earn Power by 5% to 25% for 24 hours. A dino runs one boost at a time.</li>
     <li><b>Egg boosts</b> speed up one hatch by 5% to 100% (a +100% boost halves the time).</li>
   </ul>
 
@@ -177,24 +180,59 @@
   </ul>
 
   <h2 id="battles"><span class="num">10</span>Battles</h2>
-  <p>Pick a team, then choose each dino's move every turn:</p>
+  <p>Battles are turn-based, in 3D. Dinos keep their real sizes, so a small dino can beat a big one. The server decides every result, using the rules you see on screen.</p>
+  <h3>Building a team</h3>
+  <p>Every dino costs team points by rarity, and each format has a cap:</p>
+  <p><b>Common 1 · Uncommon 2 · Rare 3 · Epic 4 · Legendary 5 · Mythical 7</b></p>
   <ul>
-    <li><b>Attack</b> a rival dino.</li>
-    <li><b>Defend:</b> take half damage until that dino's next turn.</li>
-    <li><b>Charge up:</b> bank a point instead of attacking. With 3 banked, its <b>Special</b> hits four times as hard.</li>
+    <li><b>1v1</b> and <b>3v3</b>: up to 13 points, every dino fights.</li>
+    <li><b>5v5</b>: up to 21 points. Three dinos fight and two wait on the bench, ready to swap in.</li>
+    <li>Ranked teams can field at most <b>one Mythical</b>. Only placed dinos can battle.</li>
   </ul>
-  <p>Teams have a <b>points cap</b>, so rarer dinos take more of your team. Ranked teams can have at most one Mythical. The side that moves first acts with only one dino on its opening turn, so going first isn't a free win. Dinos keep their real sizes in battle: a small dino can beat a big one.</p>
+  <h3>Your moves</h3>
+  <div class="twrap"><table>
+    <tr><th>Move</th><th>What it does</th></tr>
+    <tr><td><b>⚔️ Attack</b></td><td>Hit a rival dino for its attack power.</td></tr>
+    <tr><td><b>🛡️ Defend</b></td><td>Take half damage until that dino's next turn.</td></tr>
+    <tr><td><b>🔋 Reserve</b></td><td>Skip the attack and bank 1 Special point.</td></tr>
+    <tr><td><b>💥 Special</b></td><td>Spend 3 banked points to hit 4 times as hard.</td></tr>
+    <tr><td><b>🔁 Swap</b></td><td>5v5 only: bring a bench dino in.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Getting hit banks a Special point</b> too, so who you attack matters. A dino can hold up to 10 points.</li>
+    <li><b>Repeating a move</b> makes it stronger: +20% for each turn in a row, up to +40%.</li>
+    <li><b>Who moves first:</b> the stronger team (total health and attack) opens, but acts with only one dino on its first turn. The rival dino its opening attack hits banks an extra point, and the second side starts each fighting dino with 1 point. Going second is the better seat, and the underdog gets it.</li>
+    <li><b>Turn timer:</b> 15 seconds a move against bots. Against a live player the server gives each turn 35 seconds; miss 3 turns and you forfeit.</li>
+    <li>A <b>🚩 give-up</b> button ends the battle early, as a loss.</li>
+    <li>No chat: send emotes and preset sayings instead.</li>
+  </ul>
   <h3>Modes</h3>
   <div class="twrap"><table>
     <tr><th>Mode</th><th>What you play for</th></tr>
-    <tr><td><b>🎮 Fun Play</b></td><td>Practice, as much as you like.</td></tr>
-    <tr><td><b>🏆 Ranked Play</b></td><td>Trophies and battle points. Climb six arenas, from Hatchling Grounds to Titan's Crown. Matches are against live players, bots, or whichever comes first.</td></tr>
-    <tr><td><b>✨ Soulbound Duel</b></td><td>Your Soulbound against one at your level, free or ranked.</td></tr>
+    <tr><td><b>🎮 Fun Play</b></td><td>Practice against bots, as much as you like. No trophies, no battle points.</td></tr>
+    <tr><td><b>🏆 Ranked Play</b></td><td>Trophies and battle points, as much as you like. Pick live players, bots, or both (whichever is ready first).</td></tr>
+    <tr><td><b>✨ Soulbound Duel</b></td><td>Your Soulbound against one at your level, 1v1. Free (no stakes) or Ranked (its own Duel trophies and battle points).</td></tr>
     <tr><td><b>💰 High Stakes · 🏟️ Tournaments</b></td><td>Wagered battles and hosted brackets after launch. The winner takes 95%; the 5% fee is 2.5% burned and 2.5% treasury.</td></tr>
   </table></div>
-  <h3>Battle points</h3>
-  <p>Battle points come from <b>ranked</b> battles. A win pays more than a loss, and a loss only pays if you fought it out. You can earn up to <b>5,000 points a day</b> on your island and 5,000 on your Soulbound; after that you play for trophies until the daily reset at 8pm ET. Points belong to your account: they can't be bought, sold or moved.</p>
-  <p>The server decides every result, using the rules you see on screen.</p>
+  <h3>Trophies and arenas</h3>
+  <p>Ranked wins add trophies and losses take them away. The more trophies you have, the fewer a win adds and the more a loss costs: at 0 trophies a win is +30 and a loss −10; at 2,000 a win is +10 and a loss −22. Your trophies place you in one of six arenas:</p>
+  <div class="twrap" style="max-width:420px"><table>
+    <tr><th>Arena</th><th>From</th></tr>
+    <tr><td>🥚 Hatchling Grounds</td><td class="n">0 trophies</td></tr>
+    <tr><td>🌿 Fern Valley</td><td class="n">400</td></tr>
+    <tr><td>🕳️ Tar Pits</td><td class="n">800</td></tr>
+    <tr><td>🌋 Volcano Ridge</td><td class="n">1,200</td></tr>
+    <tr><td>⛰️ Apex Plateau</td><td class="n">1,600</td></tr>
+    <tr><td>👑 Titan's Crown</td><td class="n">2,000</td></tr>
+  </table></div>
+  <h3>Battle points, ranks and quests</h3>
+  <ul>
+    <li><b>Battle points</b> come from ranked battles only: <b>150</b> for a win, <b>10</b> for a loss if you dealt at least a quarter of the rival's health (0 if you didn't).</li>
+    <li>Up to <b>5,000 points a day</b> for your island and 5,000 for your Soulbound, which keep separate banks. After that you play for trophies until the reset at 8pm ET.</li>
+    <li>Points level your dinos (see <a href="#level">Levelling up</a>). They belong to your account: they can't be bought, sold or moved.</li>
+    <li><b>Battle rank:</b> every 1,000 points you earn lifts your rank and pays 1 raffle ticket; every 5th rank pays 3 tickets and a title.</li>
+    <li><b>Daily quests:</b> win 2 battles, play a Soulbound Duel, land a Special. Each pays 1 raffle ticket.</li>
+  </ul>
 
   <h2 id="market"><span class="num">11</span>Marketplace</h2>
   <p>List dinos, eggs and boosts for other players to buy, priced in SOL.</p>
@@ -207,12 +245,21 @@
 
   <h2 id="daily"><span class="num">12</span>Daily check-in, raffle and tasks</h2>
   <ul>
-    <li><b>28-day check-in:</b> claim a prize once a day: raffle tickets, packs, and Pack Wheel spins on set days. The wheel's odds: Egg Pack 24% · Mystery Pack 25% · Boost Pack 25% · Primo Pack 1% · nothing 25%. The day resets at 8pm ET.</li>
-    <li><b>Raffle:</b> enter with tickets for daily and weekly prizes. GLG funds every prize, so there's no player pot.</li>
-    <li><b>Welcome tasks</b> and <b>daily battle quests</b> pay raffle tickets.</li>
+    <li><b>28-day check-in:</b> claim once a day. Most days pay 2 raffle tickets (3 in the last week), and days 3, 7, 10, 14, 17, 21, 24 and 28 spin the <b>Pack Wheel</b>: Egg Pack 24% · Mystery Pack 25% · Boost Pack 25% · Primo Pack 1% · nothing 25%. The game day resets at 8pm ET.</li>
+    <li><b>Welcome tasks:</b> nine one-time tasks (open your island, place a dino in a Show Area, hatch an egg, boost a dino, finish a battle, list anything on the market, claim for the first time, buy any pack, share your invite link). Every 35 points unlocks the next prize: a Mystery Pack, 5 raffle tickets, a Boost Pack, 10 raffle tickets, then a Dino Pack.</li>
+    <li><b>Raffle:</b> enter with tickets for daily and weekly prizes, as many tickets at once as you like. GLG funds every prize, so there's no player pot. Tickets come from the check-in, tasks, quests and battle ranks, or for $0.25 of GREEN each on Marketplace → Pass. The raffle opens with the Dino Island launch.</li>
+    <li><b>Daily battle quests</b> and <b>battle ranks</b> pay raffle tickets too (see <a href="#battles">Battles</a>).</li>
   </ul>
 
-  <h2 id="refs"><span class="num">13</span>Referrals</h2>
+  <h2 id="extras"><span class="num">13</span>Profile and extras</h2>
+  <ul>
+    <li><b>Username and avatar:</b> pick a name shown on the leaderboard and in battles (your wallet stays your identity underneath), and use any dino you own as your avatar.</li>
+    <li><b>GLG Master Game Pass</b> (Marketplace → Pass): one yearly pass that covers every GLG game, one per wallet per year, can't be traded.</li>
+    <li><b>Swap:</b> trade SOL and GREEN in the game, straight through the GLG GREEN pool on Raydium, from your own wallet.</li>
+    <li><b>Help:</b> My Profile → 🎫 Get help. GLG staff never DM you first and never ask for your seed phrase.</li>
+  </ul>
+
+  <h2 id="refs"><span class="num">14</span>Referrals</h2>
   <p>Your referral code is yours for good. Anyone who joins with it is in your tree, three levels deep:</p>
   <div class="twrap" style="max-width:420px"><table>
     <tr><th>Level</th><th>Your share of their claims</th></tr>
@@ -222,7 +269,7 @@
   </table></div>
   <p>That cut comes out of the claim, never out of the pool, and it stops at three levels. Dino Island has its own referral tree, separate from the other GLG games.</p>
 
-  <h2 id="faq"><span class="num">14</span>Tips and FAQ</h2>
+  <h2 id="faq"><span class="num">15</span>Tips and FAQ</h2>
   <div class="tip g"><b>Quick tips.</b> Move new dinos out of Out N Wild and into their home habitat (10% vs 100% Earn Power). Keep your incubators full. Claim every day. Level the dinos you actually place: Earn Power only counts when they're placed.</div>
   <h3>Can someone raid my island?</h3>
   <p>No. The only ways a dino leaves your island are selling it, feeding it to another dino, or letting its Out N Wild clock run out.</p>

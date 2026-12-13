@@ -417,6 +417,14 @@
   #glgHub .hub-icon{width:clamp(56px,9vw,72px);height:clamp(56px,9vw,72px);border-radius:18px;margin:0 auto 18px;
     box-shadow:0 0 50px rgba(120,90,255,.4)}
   #glgHub h1.wm{font-size:clamp(34px,7vw,58px)}
+  .ca-box{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:560px;margin:12px auto 4px;padding:8px 10px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.03)}
+  .ca-label{font:800 11px var(--body);letter-spacing:.12em;color:#0a0a0e;background:var(--g);border-radius:999px;padding:4px 9px}
+  .ca-addr{font-family:var(--mono);font-size:12.5px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+  .ca-box:not(.live) .ca-addr{font-family:var(--body);font-weight:700;color:var(--mut)}
+  .ca-btn{min-height:32px;padding:0 12px;border-radius:999px;font:800 12px var(--body);display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;border:1px solid var(--line2);background:transparent;color:var(--ink)}
+  .ca-btn[hidden]{display:none}
+  .ca-btn.done{border-color:var(--g);color:var(--g)}
+  .ca-scan{border:0;background:var(--g);color:#0a0a0e}
   #glgHub .hub-sub{color:var(--mut);font-size:clamp(13px,2vw,15px);max-width:52ch;margin:10px auto 0}
   .glg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:38px}
   .glg-tile{position:relative;display:block;background:linear-gradient(180deg,var(--panel),var(--bg2));
@@ -508,8 +516,15 @@
 <section id="glgHub">
   <div class="wrap" style="text-align:center">
     <img class="hub-icon" src="img/glg/glg-icon.png" alt="GreenLifeGame">
-    <div class="badge"><i></i> The GLG Platform</div>
     <h1 class="wm">GREENLIFEGAME</h1>
+    <!-- GREEN contract address (Cody, Dec 13: "make a spot for the CA under greenlifegame"). Empty until the launch mint:
+         put the mint address in data-ca on launch day and the address, Copy and Solscan appear by themselves. -->
+    <div class="ca-box" id="caBox" data-ca="">
+      <span class="ca-label">GREEN CA</span>
+      <code class="ca-addr" id="caAddr">Posted at launch · Sat Dec 19, 8pm ET</code>
+      <button type="button" class="ca-btn" id="caCopy" hidden>⧉ Copy</button>
+      <a class="ca-btn ca-scan" id="caScan" target="_blank" rel="noopener" hidden>Solscan ↗</a>
+    </div>
     <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b>. Four play-to-earn games on Solana, from easy to hardcore, opening one a day from Dec&nbsp;19. Pick a world below.</p>
     <nav class="glg-jump" aria-label="Jump to a game">
       <a href="simple-farmer.html"><span>🌾 Simple Farmer</span><small class="cd" data-launch="2026-12-20T01:00:00Z">Sat Dec 19 · 8pm ET</small></a>
@@ -759,6 +774,20 @@
 <div style="text-align:center;font-size:12.5px;margin-top:16px"><a href="terms.html" style="color:#9a9aa8">Terms &amp; Conditions</a> · Play at your own risk</div>
 </footer>
 
+<script>
+(function(){
+  var box = document.getElementById("caBox"); if (!box) return;
+  var ca = (box.getAttribute("data-ca") || "").trim(); if (!ca) return;
+  box.classList.add("live");
+  document.getElementById("caAddr").textContent = ca;
+  var scan = document.getElementById("caScan"); scan.href = "https://solscan.io/token/" + ca; scan.hidden = false;
+  var b = document.getElementById("caCopy"); b.hidden = false;
+  b.addEventListener("click", function(){
+    var done = function(){ b.textContent = "✓ Copied"; b.classList.add("done"); setTimeout(function(){ b.textContent = "⧉ Copy"; b.classList.remove("done"); }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ca).then(done, function(){});
+  });
+})();
+</script>
 <script src="play-now.js" defer></script>
 </body>
 </html>

@@ -674,6 +674,12 @@
   .wl-row a{border:0;background:var(--g);color:#0a0a0e}
   .wl-sub{font-family:var(--disp);font-weight:900;font-size:clamp(18px,3.8vw,24px);text-align:center;margin:30px 0 4px}
   .wl-subp{color:var(--mut);font-size:13px;text-align:center;max-width:620px;margin:0 auto}
+  .wl-power{max-width:720px;margin:18px auto 0;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.03);text-align:left}
+  .wl-power h4{margin:0 0 6px;font-size:14px;font-weight:900}
+  .wl-power ul{margin:0;padding-left:18px;color:var(--mut);font-size:12.5px;line-height:1.5}
+  .wl-power li{margin:3px 0}
+  .wl-power li b,.wl-power p b{color:var(--ink)}
+  .wl-power p{margin:8px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
   .wl-note{max-width:720px;margin:16px auto 0;color:var(--mut2);font-size:12px;text-align:center}
   @media (max-width:360px){.wl-row{flex-direction:column}}
 </style>
@@ -703,6 +709,17 @@
       <div class="wl"><h3>🦖 Dino Island vault</h3><p>250B GREEN, released to Dino Island players as they play.</p><code>Posted at launch</code></div>
       <div class="wl"><h3>💚 GREEN token (mint)</h3><p>1T supply, minted once. Mint authority revoked at launch: no new GREEN, ever.</p><code>Posted at launch</code></div>
       <div class="wl"><h3>🌊 Liquidity pool</h3><p>The GREEN / SOL pool. Liquidity positions are locked so they can't be pulled.</p><code>Posted at launch</code></div>
+    </div>
+    <!-- Honest limits next to the "no withdraw key" claim (website focus group, Dec 13; Cody: add the box). -->
+    <div class="wl-power">
+      <h4>What the team can still do</h4>
+      <ul>
+        <li><b>Update the game programs</b> to fix bugs. The update key sits with the Genesis wallet above, and every update is public on chain.</li>
+        <li><b>Turn the emissions dial.</b> Each game starts at 0.025% of its vault per day. It can be raised for promos, up to a hard cap of 2% a day written into the program, and back down. It changes how fast the vault is shared out, never how much GREEN exists.</li>
+        <li><b>Spend the treasury and giveaway wallets</b> (listed above) on prizes, liquidity and running costs. Both are public, so anyone can watch them.</li>
+        <li><b>Set in-game prices</b>, like pack prices and market floor prices.</li>
+      </ul>
+      <p><b>What nobody can do:</b> mint new GREEN (the mint key is revoked at launch), withdraw from a game vault, or take a player's coins or items.</p>
     </div>
     <p class="wl-note">Program and vault addresses are created when the games deploy, so they're added here at launch. Only trust addresses shown on this page or posted by @GreenLifeGame.</p>
   </div>

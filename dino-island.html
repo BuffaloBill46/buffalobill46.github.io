@@ -169,6 +169,7 @@
   .foot-b .fine{color:var(--mut2);font-size:12px}
 </style>
 <style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
+<style>.gpills a.cur{color:#1b1206 !important;background:linear-gradient(90deg,#ffcf6a,#ff9a2e) !important;border-color:transparent !important}.gpills.dsec{margin-top:-6px}</style>
 <link rel="stylesheet" href="glg-site.css?v=3">
 </head>
 <body>
@@ -187,7 +188,13 @@
 </nav>
 
 <div class="wrap" id="top">
-  <nav class="gpills" aria-label="Jump to a section">
+  <!-- Same three pages as every game (Dec 13: Dino Island got its Player Guide and Full Stats), then the section strip -->
+  <nav class="gpills" aria-label="Dino Island pages">
+    <a class="cur" href="dino-island.html">📄 Overview</a>
+    <a href="dino-island-guide.html">📖 Player Guide</a>
+    <a href="dino-island-stats.html">📊 Full Stats</a>
+  </nav>
+  <nav class="gpills dsec" aria-label="Jump to a section">
     <a href="#island">🌴 The Island</a>
     <a href="#dinos">🦖 Dinos</a>
     <a href="#battles">⚔️ Battles</a>
@@ -207,7 +214,7 @@
       <a class="btn btn-ghost" href="#battles">⚔️ How battles work</a>
     </div>
     <div class="dates">
-      <div><b>Mon Dec 14</b><span>Early sign-up opens · 12pm ET</span><small>dinoisland.greenlifegame.com</small></div>
+      <div><b>Mon Dec 14</b><span>Early sign-up opens · 12pm ET</span><small style="overflow-wrap:normal;word-break:keep-all">dinoisland.<wbr>greenlifegame.com</small></div>
       <div><b>Tue Dec 22</b><span>Island opens · 8pm ET</span><small data-launch="2026-12-23T01:00:00Z">&nbsp;</small></div>
     </div>
   </header>
@@ -231,7 +238,7 @@
     <h2>Open → Place → Hatch → <span class="g">Claim.</span></h2>
     <div class="grid g4" style="margin-top:26px">
       <div class="card"><span class="step">1</span><span class="ic">📦</span><h3>Open crates</h3><p>Dinos, eggs and boosts come out of crates. The odds for every crate are shown in the game before you open it.</p></div>
-      <div class="card"><span class="step">2</span><span class="ic">🌴</span><h3>Place your dinos</h3><p>Every new dino lands in <b>Out N Wild</b>. Move it to its home habitat to earn at full power. You can move dinos any time.</p></div>
+      <div class="card"><span class="step">2</span><span class="ic">🌴</span><h3>Place your dinos</h3><p>Every new dino lands in <b>Out N Wild</b> (a Mythical goes to its Sanctuary when there's room). Move it to its home habitat to earn at full power. You can move dinos any time.</p></div>
       <div class="card"><span class="step">3</span><span class="ic">🥚</span><h3>Hatch and breed</h3><p>Eggs hatch in incubators. Breed two dinos for a chance at a rarer egg. Breeds can fail, and each dino has a lifetime breed limit.</p></div>
       <div class="card"><span class="step">4</span><span class="ic">💚</span><h3>Claim every day</h3><p>Your $GREEN builds up every second. Claim at least once a day: each missed day lowers your earn rate until you claim again.</p></div>
     </div>
@@ -309,7 +316,7 @@
       <div class="gitem myth"><b class="rc rM">Mythical</b><img loading="lazy" src="img/dino/cards/dragrex-original.jpg" alt="Dragrex" width="360" height="540"><span>Dragrex<i class="pw">🔥 5 skins: Original, Crimson, Frost, Storm, Desert</i></span></div>
       <div class="gitem myth"><b class="rc rM">Mythical</b><img loading="lazy" src="img/dino/cards/embyrex.jpg" alt="Embyrex" width="360" height="540"><span>Embyrex<i class="pw">🔥 The rarest dino on the island</i></span></div>
     </div>
-    <p class="lede" style="margin-top:18px;font-size:14px">Mythicals cannot breed and never go into Out N Wild. They live in their Sanctuary with no clock.</p>
+    <p class="lede" style="margin-top:18px;font-size:14px">Mythicals cannot breed and never run a clock. They live in their Sanctuary; one with no Sanctuary spot waits in Out N Wild, clock-free, until you open one.</p>
   </section>
 
   <!-- SOULBOUND -->
@@ -348,15 +355,15 @@
     <h2>Turn-based 3D battles, <span class="g">sizes and all.</span></h2>
     <p class="lede">Pick a team, then choose each dino's move every turn: <b>Attack</b>, <b>Defend</b> (blocks half the damage until its next turn) or save up for a <b>Special</b> that hits four times as hard. Teams have a points cap, so a squad of Mythicals is off the table. Dinos keep their real sizes in battle, which makes it fun when a small one beats a big one.</p>
     <div class="modes">
-      <div class="mode"><span class="when">At launch</span><h3>🎮 Fun Play</h3><p>Practice as much as you like. Win battle points to level your dinos.</p></div>
-      <div class="mode"><span class="when">At launch</span><h3>🏆 Ranked Play</h3><p>Win trophies and climb six arenas. Trophies go up on a win and down on a loss.</p></div>
+      <div class="mode"><span class="when">At launch</span><h3>🎮 Fun Play</h3><p>Practice as much as you like, against bots, with nothing on the line.</p></div>
+      <div class="mode"><span class="when">At launch</span><h3>🏆 Ranked Play</h3><p>Win trophies and battle points, and climb six arenas. Play live players, bots, or whichever comes first.</p></div>
       <div class="mode"><span class="when">At launch</span><h3>✨ Soulbound Duel</h3><p>Your Soulbound against another Soulbound at your level, free or ranked.</p></div>
       <div class="mode"><span class="when later">After launch</span><h3>💰 High Stakes &amp; 🏟️ Tournaments</h3><p>Wagered battles and hosted brackets, with the standard 5% fee (2.5% burned, 2.5% treasury). Soulbound tournaments come first.</p></div>
     </div>
     <div class="arenas" aria-label="Ranked arenas">
       <span>🥚 Hatchling Grounds</span><span>🌿 Fern Valley</span><span>🕳️ Tar Pits</span><span>🌋 Volcano Ridge</span><span>⛰️ Apex Plateau</span><span>👑 Titan's Crown</span>
     </div>
-    <p class="lede" style="margin-top:16px;font-size:14px">At launch you battle rival teams the server builds to match yours. Live player-vs-player matches open as the player base grows. The server decides every result, using the same rules you see.</p>
+    <p class="lede" style="margin-top:16px;font-size:14px">Ranked matches you with a live player or, if you'd rather not wait, a rival team the server builds to match yours. The server decides every result, using the same rules you see.</p>
   </section>
 
   <!-- ECONOMY -->

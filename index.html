@@ -335,8 +335,24 @@
     background:rgba(255,255,255,.06);border-radius:999px;padding:2px 7px}
 </style>
 <style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
+<link rel="stylesheet" href="glg-site.css">
 </head>
 <body>
+<!-- GLG shared top bar (glg-site.css). Same on every page; edit all pages together. -->
+<nav class="glgbar">
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt="GreenLifeGame home"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links"><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a></div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
+      <details class="glg-menu"><summary aria-label="Menu">☰</summary><div class="glg-menu-box">
+        <div class="glg-menu-h">Games</div><a href="index.html" aria-current="page">🏠 Home</a><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a>
+        <div class="glg-menu-h">Guides &amp; info</div><a href="simple-farmer-guide.html">📘 Simple Farmer guide</a><a href="simple-farmer-crops-boosts.html">🌾 Simple Farmer crops &amp; boosts</a><a href="mother-lode-guide.html">📗 Mother Lode guide</a><a href="player-guide.html">📕 GREEN LIFE guide</a><a href="plants-boosts-weapons-shields.html">🌿 GREEN LIFE plants &amp; items</a><a href="index.html#wallets">🔍 Public wallets</a><a href="terms.html">📄 Terms</a>
+      </div></details>
+    </div>
+  </div>
+</nav>
 
 <!-- GLG INTRO SPLASH — plays once on load, mirrors the in-game IntroSplash (GLG mark +
      wordmark + fixed-supply facts, pure CSS, no video). Tap anywhere or wait to skip. -->
@@ -386,24 +402,6 @@
 })();
 </script>
 
-<nav>
-  <div class="nav-in">
-    <a class="nav-logo" href="#glgHub"><img src="img/glg/glg-icon.png" alt="GreenLifeGame"><span class="wm">GREENLIFEGAME</span></a>
-    <div class="nav-links">
-      <a href="#glgHub">🎮 All Games</a>
-      <a href="games.html">🆚 Pick Your Game</a>
-      <a href="simple-farmer.html">🌾 Simple Farmer</a>
-      <a href="mother-lode.html">⛏️ Mother Lode</a>
-      <a href="green-life.html">🌿 GREEN LIFE 420 Edition</a>
-      <a href="dino-island.html">🦖 Dino Island</a>
-      <a href="#wallets">🔍 Public wallets</a>
-    </div>
-    <div class="nav-social">
-      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
-    </div>
-  </div>
-</nav>
 
 <!-- ==========================================================================
      GLG PLATFORM HUB — the true landing: one token, five game worlds. Sits
@@ -460,6 +458,10 @@
   .glg-jump .cd.live{color:var(--g)}
   .glg-jump .soon{opacity:.55;align-self:center}
   .glg-jump .soon:hover{transform:none;border-color:var(--line2);color:var(--ink)}
+  /* art tiles instead of text-only pills (website focus group, Dec 13) */
+  .glg-jump a img{width:56px;height:56px;border-radius:14px;object-fit:cover;display:block;margin:2px auto 4px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .glg-jump a span{font-weight:800;font-size:13px}
+  .glg-jump a{padding:10px 8px 9px}
   .glg-jump-hint{font-size:11.5px;color:var(--mut2);margin-top:12px}
   /* Tokenomics band — sits ABOVE the game tiles so the supply story is the
      first real information on the page, not something buried at the bottom. */
@@ -527,10 +529,10 @@
     </div>
     <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b>. Four play-to-earn games on Solana, from easy to hardcore, opening one a day from Dec&nbsp;19. Pick a world below.</p>
     <nav class="glg-jump" aria-label="Jump to a game">
-      <a href="simple-farmer.html"><span>🌾 Simple Farmer</span><small class="cd" data-launch="2026-12-20T01:00:00Z">Sat Dec 19 · 8pm ET</small></a>
-      <a href="mother-lode.html"><span>⛏️ Mother Lode</span><small class="cd" data-launch="2026-12-21T01:00:00Z">Sun Dec 20 · 8pm ET</small></a>
-      <a href="green-life.html"><span>🌿 GREEN LIFE 420 Edition</span><small class="cd" data-launch="2026-12-22T01:00:00Z">Mon Dec 21 · 8pm ET</small></a>
-      <a href="dino-island.html"><span>🦖 Dino Island</span><small class="cd" data-launch="2026-12-23T01:00:00Z">Tue Dec 22 · 8pm ET</small></a>
+      <a href="simple-farmer.html"><img src="img/tiles/simple-farmer.jpg" alt=""><span>Simple Farmer</span><small class="cd" data-launch="2026-12-20T01:00:00Z">Sat Dec 19 · 8pm ET</small></a>
+      <a href="mother-lode.html"><img src="img/tiles/mother-lode.jpg" alt=""><span>Mother Lode</span><small class="cd" data-launch="2026-12-21T01:00:00Z">Sun Dec 20 · 8pm ET</small></a>
+      <a href="green-life.html"><img src="img/tiles/green-life.jpg" alt=""><span>GREEN LIFE 420 Edition</span><small class="cd" data-launch="2026-12-22T01:00:00Z">Mon Dec 21 · 8pm ET</small></a>
+      <a href="dino-island.html"><img src="img/tiles/dino-island.jpg" alt=""><span>Dino Island</span><small class="cd" data-launch="2026-12-23T01:00:00Z">Tue Dec 22 · 8pm ET</small></a>
       <button class="soon" type="button" data-soon="GLG Lounge" data-desc="A casual, no-buy-in hangout of mini-games. The GLG Lounge is on the GLG roadmap — check back soon.">🛋️ GLG Lounge</button>
     </nav>
     <!-- $GREEN TOKENOMICS — locked 2026-08-25. Every figure here matches

@@ -154,22 +154,21 @@
   .gpills a.cur{color:#0a0a0e;background:var(--grad);border-color:transparent}
 </style>
 <style>/* the page-pill rows are <nav> elements too; keep them out of the sticky top-bar rule so they never stack over it (2026-12-11) */.gpills,.glg-jump{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-bottom:0;z-index:auto}section[id],header[id]{scroll-margin-top:64px}</style>
+<link rel="stylesheet" href="glg-site.css">
 </head>
 <body>
-
-<nav>
+<!-- GLG shared top bar (glg-site.css). Same on every page; edit all pages together. -->
+<nav class="glgbar">
   <div class="nav-in">
-    <a class="nav-logo" href="index.html#glgHub"><img src="img/glg/glg-icon.png" alt="GreenLifeGame"><span class="wm">GREENLIFEGAME</span></a>
-    <div class="nav-links">
-      <a href="index.html#glgHub">🎮 All Games</a>
-      <a class="cur" href="#top">Simple Farmer</a>
-      <a href="mother-lode.html">Mother Lode</a>
-      <a href="green-life.html">GREEN LIFE</a>
-      <a href="dino-island.html">Dino Island</a>
-      <a href="#crops">Crops</a>
-      <a href="#boosts">Boosts</a>
-      <a href="#tiers">Gardens</a>
-      <a href="simple-farmer-crops-boosts.html">Full Stats</a>
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt="GreenLifeGame home"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links"><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html" aria-current="page">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a></div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
+      <details class="glg-menu"><summary aria-label="Menu">☰</summary><div class="glg-menu-box">
+        <div class="glg-menu-h">Games</div><a href="index.html">🏠 Home</a><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html" aria-current="page">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a>
+        <div class="glg-menu-h">Guides &amp; info</div><a href="simple-farmer-guide.html">📘 Simple Farmer guide</a><a href="simple-farmer-crops-boosts.html">🌾 Simple Farmer crops &amp; boosts</a><a href="mother-lode-guide.html">📗 Mother Lode guide</a><a href="player-guide.html">📕 GREEN LIFE guide</a><a href="plants-boosts-weapons-shields.html">🌿 GREEN LIFE plants &amp; items</a><a href="index.html#wallets">🔍 Public wallets</a><a href="terms.html">📄 Terms</a>
+      </div></details>
     </div>
   </div>
 </nav>

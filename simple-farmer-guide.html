@@ -134,8 +134,47 @@
     th{background:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
 </style>
+<link rel="stylesheet" href="glg-site.css">
+<style>/* Dark theme (Dec 13): this guide was built white; the overrides below match every other GLG page. */
+body.glg-dark p,body.glg-dark ul,body.glg-dark ol,body.glg-dark li{color:#c9ccd6}
+body.glg-dark h3,body.glg-dark strong,body.glg-dark .toc-row a{color:#f2f3f7}
+body.glg-dark h4,body.glg-dark a,body.glg-dark .tip b{color:#7ee84a}
+body.glg-dark .honest{background:rgba(255,215,0,.07);color:#e8dfb8}
+body.glg-dark .toc{background:#111118;border-color:rgba(255,255,255,.1)}
+body.glg-dark .toc-row a{border-bottom-color:rgba(255,255,255,.07)}
+body.glg-dark .tip{background:rgba(82,227,0,.06);color:#c9ccd6}
+body.glg-dark .tip.warn{background:rgba(200,150,10,.08)}
+body.glg-dark .tip.danger{background:rgba(204,51,34,.09)}
+body.glg-dark .tip.purple{background:rgba(200,107,255,.08)}
+body.glg-dark .step-line{background:rgba(255,255,255,.1)}
+body.glg-dark tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+body.glg-dark .r-uncommon{color:#5fd27a}body.glg-dark .r-rare{color:#6fa8ff}
+body.glg-dark .pill-green{background:rgba(82,227,0,.12);color:#8ef05a;border-color:rgba(82,227,0,.35)}
+body.glg-dark .pill-gold{background:rgba(255,200,60,.12);color:#ffd36b;border-color:rgba(255,200,60,.35)}
+body.glg-dark .pill-purple{background:rgba(200,107,255,.12);color:#d9a6ff;border-color:rgba(200,107,255,.35)}
+body.glg-dark .pill-cyan{background:rgba(40,220,210,.12);color:#6ff0e8;border-color:rgba(40,220,210,.35)}
+body.glg-dark .g-card{border-color:rgba(255,255,255,.1);background:#111118}
+body.glg-dark .g-card.accent{background:rgba(82,227,0,.06)}
+body.glg-dark .cover,body.glg-dark td,body.glg-dark th{color:#e6e8ee}
+</style>
+
 </head>
-<body>
+<body class="glg-dark">
+<!-- GLG shared top bar (glg-site.css). Same on every page; edit all pages together. -->
+<nav class="glgbar">
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt="GreenLifeGame home"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links"><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a></div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
+      <details class="glg-menu"><summary aria-label="Menu">☰</summary><div class="glg-menu-box">
+        <div class="glg-menu-h">Games</div><a href="index.html">🏠 Home</a><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a>
+        <div class="glg-menu-h">Guides &amp; info</div><a href="simple-farmer-guide.html" aria-current="page">📘 Simple Farmer guide</a><a href="simple-farmer-crops-boosts.html">🌾 Simple Farmer crops &amp; boosts</a><a href="mother-lode-guide.html">📗 Mother Lode guide</a><a href="player-guide.html">📕 GREEN LIFE guide</a><a href="plants-boosts-weapons-shields.html">🌿 GREEN LIFE plants &amp; items</a><a href="index.html#wallets">🔍 Public wallets</a><a href="terms.html">📄 Terms</a>
+      </div></details>
+    </div>
+  </div>
+</nav>
 
 <!-- COVER -->
 <div class="cover">
@@ -635,5 +674,6 @@
   <div class="footer">Simple Farmer Player Guide · updated Dec 2, 2026 · part of the GreenLifeGame platform · plant more · harvest more · grow the pool</div>
 </div>
 <div style="text-align:center;font:600 12.5px/1.6 system-ui,sans-serif;margin:24px 16px 32px"><a href="simple-farmer.html" style="color:#9a9aa8">Simple Farmer</a> · <a href="index.html" style="color:#9a9aa8">All GLG games</a> · <a href="terms.html" style="color:#9a9aa8">Terms &amp; Conditions</a> · Play at your own risk</div>
+<script src="play-now.js" defer></script>
 </body>
 </html>

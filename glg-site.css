@@ -1,0 +1,50 @@
+/* GLG SHARED TOP BAR + GUIDE THEME (website focus group, Dec 13 — art director: "one shared header and one dark
+   design system, guides included"). Every page links this file and carries the same <nav class="glgbar"> block.
+   Selectors are scoped to .glgbar / .glg-dark so they never fight a page's own styles. play-now.js adds the
+   "Play now" button into .glgbar .nav-in by itself. */
+
+nav.glgbar{position:sticky;top:0;z-index:60;background:rgba(10,10,14,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.08);margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav.glgbar .nav-in{max-width:1180px;margin:0 auto;padding:10px clamp(14px,4vw,40px);display:flex;align-items:center;gap:12px}
+nav.glgbar .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+nav.glgbar .nav-logo img{width:32px;height:32px;border-radius:8px;display:block}
+nav.glgbar .nav-logo .wm{font:900 15px/1 "Arial Black","Archivo Black",system-ui,sans-serif;letter-spacing:.06em;
+  background:linear-gradient(90deg,#c86bff,#4da6ff 50%,#52e300);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.glgbar .nav-links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav.glgbar .nav-links a{color:#a8a8b6;font-size:13px;font-weight:600;text-decoration:none}
+nav.glgbar .nav-links a:hover,nav.glgbar .nav-links a[aria-current="page"]{color:#eef0f5}
+nav.glgbar .nav-social{display:flex;gap:8px;align-items:center;flex:none}
+nav.glgbar .nav-social > a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);color:#eef0f5;background:rgba(255,255,255,.03)}
+nav.glgbar .nav-social > a:hover{border-color:#52e300;background:rgba(82,227,0,.08)}
+nav.glgbar .nav-social svg{width:17px;height:17px;fill:currentColor}
+/* ☰ menu: every page, guides included — the only way to reach the guides on a phone */
+nav.glgbar details.glg-menu{position:relative;flex:none}
+nav.glgbar details.glg-menu>summary{list-style:none;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.12);color:#eef0f5;font-size:17px;background:rgba(255,255,255,.03)}
+nav.glgbar details.glg-menu>summary::-webkit-details-marker{display:none}
+nav.glgbar details.glg-menu[open]>summary{border-color:#52e300}
+nav.glgbar .glg-menu-box{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 28px));background:#111118;
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+nav.glgbar .glg-menu-box a{display:block;padding:9px 10px;border-radius:10px;color:#eef0f5;font-size:13.5px;font-weight:700;text-decoration:none}
+nav.glgbar .glg-menu-box a:hover,nav.glgbar .glg-menu-box a[aria-current="page"]{background:rgba(82,227,0,.1);color:#52e300}
+nav.glgbar .glg-menu-box .glg-menu-h{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7d7d8c;padding:8px 10px 2px}
+@media(max-width:900px){nav.glgbar .nav-links{display:none}nav.glgbar .nav-social{margin-left:auto}}
+@media(max-width:560px){nav.glgbar .nav-logo .wm{display:none}nav.glgbar .nav-in{gap:8px}}
+
+/* DARK GUIDE THEME — the guides used to be white, tan and their own colours. Added to a guide's <body class="glg-dark">.
+   It sets the colours; each guide keeps its own layout. */
+body.glg-dark{background:#0a0a0e !important;color:#e6e8ee !important}
+body.glg-dark a{color:#7ee84a}
+body.glg-dark h1,body.glg-dark h2,body.glg-dark h3,body.glg-dark h4{color:#f2f3f7}
+body.glg-dark table{border-color:rgba(255,255,255,.1)}
+body.glg-dark th{background:#16161e !important;color:#cfd2dc !important}
+body.glg-dark td{border-color:rgba(255,255,255,.08) !important}
+body.glg-dark tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+body.glg-dark code{background:rgba(255,255,255,.06);color:#e6e8ee}
+/* wide tables scroll sideways on a phone instead of being cut off (focus group) */
+body.glg-dark .twrap,body.glg-dark .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Pages style <details>/<summary> for their FAQs (borders, padding, a "+" marker); keep that off the menu. */
+nav.glgbar details.glg-menu{border:0 !important;background:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important}
+nav.glgbar details.glg-menu>summary{padding:0 !important;margin:0 !important;font-weight:400}
+nav.glgbar details.glg-menu>summary::after,nav.glgbar details.glg-menu>summary::before{content:none !important;display:none !important}

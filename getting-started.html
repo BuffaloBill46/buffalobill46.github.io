@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting Started</title>
+<meta name="description" content="Never used crypto? This guide walks you from zero to playing: get the Phantom wallet, get SOL, learn what signing means, sign up and buy into Simple Farmer on Solana.">
+<link rel="canonical" href="https://greenlifegame.com/getting-started.html">
+<meta property="og:title" content="Getting Started — from zero to playing"><meta property="og:description" content="No crypto experience needed. Wallet, SOL, signing and your first game, step by step.">
+<meta property="og:image" content="https://greenlifegame.com/img/glg/glg-icon.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="img/glg/glg-icon.png">
+<link rel="stylesheet" href="glg-site.css?v=3">
+<style>
+  body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 64px}
+  .hero{text-align:center;margin:28px 0 8px}
+  .eyebrow{font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#52e300}
+  h1{font:900 clamp(32px,8vw,52px)/1.04 "Arial Black","Archivo Black",system-ui;margin:8px 0 10px;background:linear-gradient(90deg,#c86bff,#4da6ff 50%,#52e300);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-wrap:balance}
+  .lede{color:#a8abb8;max-width:600px;margin:0 auto}
+  .need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+  @media(max-width:560px){.need{grid-template-columns:1fr}}
+  .need div{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#111118;padding:12px 14px;font-size:14px;color:#c9ccd6}
+  .need b{display:block;font-size:15px}
+  .map{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111118;padding:14px 18px;margin:22px 0}
+  .map b.t{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4da6ff;margin-bottom:6px}
+  .map ol{margin:0;padding-left:22px;columns:2;column-gap:26px}
+  @media(max-width:560px){.map ol{columns:1}}
+  .map a{color:#e6e8ee;text-decoration:none;font-weight:700;font-size:14.5px}
+  .step{position:relative;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:#0f0f15;padding:18px 18px 8px 18px;margin:18px 0;scroll-margin-top:70px}
+  .step h2{display:flex;align-items:center;gap:12px;font:900 clamp(19px,4.6vw,24px)/1.2 system-ui;margin:0 0 6px;color:#f2f3f7}
+  .step h2 .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#c86bff,#4da6ff,#52e300);color:#0b0b10;font-size:16px}
+  .step .why{color:#8f93a3;font-size:14px;margin:0 0 10px}
+  h3{font-size:16px;margin:16px 0 4px;color:#f2f3f7}
+  p,li{color:#c9ccd6}
+  b{color:#f2f3f7}
+  ol.do,ul.do{padding-left:22px}
+  ol.do li,ul.do li{margin:5px 0}
+  .tip{border-left:4px solid #4da6ff;background:rgba(77,166,255,.08);border-radius:0 12px 12px 0;padding:11px 15px;margin:14px 0;font-size:14.5px}
+  .tip.g{border-left-color:#52e300;background:rgba(82,227,0,.07)}
+  .tip.w{border-left-color:#ff6a4d;background:rgba(255,106,77,.08)}
+  .ok-no{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  @media(max-width:560px){.ok-no{grid-template-columns:1fr}}
+  .ok-no div{border-radius:14px;padding:12px 14px;font-size:14px}
+  .ok-no .ok{background:rgba(82,227,0,.07);border:1px solid rgba(82,227,0,.3)}
+  .ok-no .no{background:rgba(255,106,77,.07);border:1px solid rgba(255,106,77,.3)}
+  .ok-no ul{margin:6px 0 0;padding-left:18px}
+  dl.gl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0}
+  dl.gl dt{font-weight:800;color:#f2f3f7}
+  dl.gl dd{margin:0;color:#c9ccd6}
+  @media(max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{margin-bottom:8px}}
+  .finish{text-align:center;border:1px solid rgba(82,227,0,.35);border-radius:18px;background:linear-gradient(180deg,rgba(82,227,0,.08),transparent);padding:22px 18px;margin:26px 0}
+  .finish h2{font:900 clamp(22px,5vw,30px)/1.15 system-ui;margin:0 0 8px;color:#f2f3f7}
+  a.cta{display:inline-block;margin-top:10px;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#c86bff,#4da6ff,#52e300);color:#0b0b10;font-weight:900;text-decoration:none}
+  .foot{margin-top:40px;color:#7d7d8c;font-size:12px;text-align:center}
+  a{color:#7fc4ff}
+</style>
+</head><body class="glg-dark">
+<!-- GLG shared top bar (glg-site.css). Same on every page; edit all pages together. -->
+<nav class="glgbar">
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt="GreenLifeGame home"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links"><a href="getting-started.html" aria-current="page">🚀 Getting started</a><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a></div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
+      <details class="glg-menu"><summary aria-label="Menu">☰</summary><div class="glg-menu-box"><a href="index.html">🏠 Home</a><a href="getting-started.html" aria-current="page">🚀 Getting started</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="mother-lode.html">⛏️ Mother Lode</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a><a href="index.html#wallets">🔍 Public wallets</a>
+      </div></details>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Brand new to crypto? Start here</div>
+    <h1>From zero to playing</h1>
+    <p class="lede">No crypto, no wallet, never played a web3 game? That's fine. This guide walks you through every step, in order, until you're inside <b>Simple Farmer</b> with your first farm. Take it one step at a time.</p>
+  </header>
+
+  <div class="need">
+    <div><b>📱 A phone or computer</b>A phone works great. A computer works too.</div>
+    <div><b>💳 A way to pay</b>A debit card, Apple Pay or Google Pay, or an exchange like Coinbase.</div>
+    <div><b>⏱️ About 20 minutes</b>Most of it is the one-time setup. After that, it's just playing.</div>
+  </div>
+
+  <nav class="map" aria-label="Steps">
+    <b class="t">The steps</b>
+    <ol>
+      <li><a href="#words">The 5 words you need</a></li>
+      <li><a href="#phantom">Get the Phantom wallet</a></li>
+      <li><a href="#phrase">Protect your recovery phrase</a></li>
+      <li><a href="#sol">Get some SOL</a></li>
+      <li><a href="#tour">A quick tour of Phantom</a></li>
+      <li><a href="#open">Open the game the right way</a></li>
+      <li><a href="#signing">Connecting and signing</a></li>
+      <li><a href="#signup">Sign up early</a></li>
+      <li><a href="#buyin">Buy into Simple Farmer</a></li>
+      <li><a href="#safe">Stay safe</a></li>
+    </ol>
+  </nav>
+
+  <section class="step" id="words">
+    <h2><span class="n">1</span>The 5 words you need</h2>
+    <p class="why">Crypto has a lot of jargon. You only need these five to play.</p>
+    <dl class="gl">
+      <dt>Wallet</dt><dd>An app that holds your crypto, like a bank app that only you control. We use <b>Phantom</b>.</dd>
+      <dt>Solana</dt><dd>The network the games run on. Fast and very cheap to use.</dd>
+      <dt>SOL</dt><dd>Solana's money. You use it to buy into a game and to pay tiny network fees (usually a fraction of a cent).</dd>
+      <dt>GREEN</dt><dd>The token you earn and spend inside all four GreenLifeGame games. You don't need any to start.</dd>
+      <dt>Signing</dt><dd>Tapping <b>Approve</b> in your wallet. It's how you say "yes, do this." Nothing moves without it.</dd>
+    </dl>
+  </section>
+
+  <section class="step" id="phantom">
+    <h2><span class="n">2</span>Get the Phantom wallet</h2>
+    <p class="why">Phantom is the most popular Solana wallet. It's free.</p>
+    <h3>On a phone</h3>
+    <ol class="do">
+      <li>Open the <b>App Store</b> (iPhone) or <b>Google Play</b> (Android).</li>
+      <li>Search <b>Phantom</b>. Pick the one made by <b>Phantom Technologies</b>, with millions of downloads.</li>
+      <li>Install it, open it and tap <b>Create a new wallet</b>.</li>
+      <li>Set a passcode or Face ID. This only locks the app on this phone.</li>
+    </ol>
+    <h3>On a computer</h3>
+    <ol class="do">
+      <li>Go to <b>phantom.com</b> (type it yourself, don't click ads) and add the extension to Chrome, Brave, Edge or Firefox.</li>
+      <li>Click the Phantom icon in your browser's toolbar and choose <b>Create a new wallet</b>.</li>
+    </ol>
+    <div class="tip w"><b>Fake apps exist.</b> Only install Phantom from the official app store listing or phantom.com. If a search ad or a DM sends you somewhere else, skip it.</div>
+  </section>
+
+  <section class="step" id="phrase">
+    <h2><span class="n">3</span>Protect your recovery phrase</h2>
+    <p class="why">This is the single most important step in this whole guide.</p>
+    <p>While setting up, Phantom shows you a <b>recovery phrase</b>: 12 simple words in a set order. Those words <b>are</b> your wallet. Anyone who has them can take everything in it, from anywhere in the world. If you lose your phone, those words are the only way to get your wallet back.</p>
+    <ol class="do">
+      <li><b>Write the 12 words on paper</b>, in order. Store it somewhere safe at home.</li>
+      <li>Don't screenshot it, don't email it to yourself, don't save it in notes or the cloud.</li>
+      <li>Phantom will quiz you on a few words to make sure you wrote them down.</li>
+    </ol>
+    <div class="tip w"><b>Nobody from GreenLifeGame will ever ask for your recovery phrase.</b> Not on X, not on Telegram, not in a DM, not inside the game. Anyone who asks is trying to steal from you. No real support team needs it, ever.</div>
+    <p>Phantom may also offer to sign up with Google or Apple instead. That's fine too. Just follow its backup steps all the way through.</p>
+  </section>
+
+  <section class="step" id="sol">
+    <h2><span class="n">4</span>Get some SOL</h2>
+    <p class="why">You need SOL to buy into a game. Pick whichever way is easiest for you.</p>
+    <h3>Option A: Buy right inside Phantom (easiest)</h3>
+    <ol class="do">
+      <li>Open Phantom and tap <b>Buy</b>.</li>
+      <li>Choose <b>SOL</b> and type an amount.</li>
+      <li>Pick a payment option (card, Apple Pay, Google Pay or others, depending on your country). These are run by payment partners, not by Phantom or by us.</li>
+      <li>The first time, the payment partner may ask for ID. That's normal for buying crypto with a card.</li>
+      <li>A few minutes later, the SOL shows up in your wallet.</li>
+    </ol>
+    <h3>Option B: Buy on an exchange and send it to Phantom</h3>
+    <ol class="do">
+      <li>Buy SOL on an exchange you trust (for example Coinbase, Kraken or Robinhood).</li>
+      <li>In Phantom, tap <b>Receive</b>, choose <b>Solana</b> and copy your address. It's a long mix of letters and numbers. That's your account number for receiving.</li>
+      <li>On the exchange, choose <b>Withdraw</b> or <b>Send</b> SOL, paste your Phantom address, and make sure the network says <b>Solana</b>.</li>
+      <li><b>Send a small test amount first.</b> Once it arrives in Phantom, send the rest.</li>
+    </ol>
+    <div class="tip"><b>How much?</b> Enough for the game's entry plus a little extra, about <b>0.02 SOL</b>, for network fees. The game shows the exact entry in SOL at the live price before you pay, so you'll always see the number before anything happens.</div>
+    <div class="tip g">Your address is safe to share. It's like an email address: people can send to it but can't take from it. The <b>recovery phrase</b> is what you never share.</div>
+  </section>
+
+  <section class="step" id="tour">
+    <h2><span class="n">5</span>A quick tour of Phantom</h2>
+    <p class="why">Five things you'll actually use.</p>
+    <ul class="do">
+      <li><b>Home</b> shows your SOL and your tokens, like GREEN once you have some.</li>
+      <li><b>Receive</b> shows your address so you can get SOL.</li>
+      <li><b>Send</b> moves SOL or tokens to another address. Double-check the address every time.</li>
+      <li><b>Activity</b> lists everything your wallet has done, so you can always see what happened.</li>
+      <li><b>The browser</b> (the search or globe icon in the Phantom app) opens websites inside your wallet. You'll use this to open the game on a phone.</li>
+    </ul>
+  </section>
+
+  <section class="step" id="open">
+    <h2><span class="n">6</span>Open the game the right way</h2>
+    <p class="why">This one trips up a lot of new players on phones.</p>
+    <h3>On a phone</h3>
+    <ol class="do">
+      <li>Open the <b>Phantom app</b>, not Safari or Chrome.</li>
+      <li>Tap Phantom's <b>browser</b> (search or globe icon) and type <b>greenlifegame.com</b>.</li>
+      <li>Tap <b>Play now</b> and pick <b>Simple Farmer</b>.</li>
+    </ol>
+    <p>Opening the game inside Phantom lets the game and your wallet talk to each other. In a regular phone browser, the wallet popups often don't appear.</p>
+    <h3>On a computer</h3>
+    <p>Just go to <b>greenlifegame.com</b> in the browser where you installed the Phantom extension and tap <b>Play now</b>.</p>
+  </section>
+
+  <section class="step" id="signing">
+    <h2><span class="n">7</span>Connecting and signing</h2>
+    <p class="why">This is the part that feels strange at first. Here's exactly what each popup means.</p>
+    <h3>Connect</h3>
+    <p>Tap <b>Connect Wallet</b> in the game and approve it in Phantom. Connecting only shows the game your <b>address</b> (who you are). It can't take anything. Your wallet <b>is</b> your login: no username, no password, no email.</p>
+    <h3>Sign a message</h3>
+    <p>Sometimes the game asks you to <b>sign a message</b>. That just proves the wallet is really yours, like a signature on a form. It's free and moves nothing.</p>
+    <h3>Approve a transaction</h3>
+    <p>When you pay for something, Phantom shows a screen with what will leave your wallet and what you'll get. <b>Read it, then tap Approve.</b> If you tap Cancel, nothing happens and nothing is charged.</p>
+    <div class="ok-no">
+      <div class="ok"><b>✅ Normal</b><ul><li>Connecting to the game</li><li>Signing a message to prove it's you</li><li>Approving a payment you just tapped, for the amount you expected</li><li>A network fee that's a tiny fraction of a SOL</li></ul></div>
+      <div class="no"><b>🚫 Stop and cancel</b><ul><li>A popup you didn't ask for</li><li>An amount that's not what the game showed</li><li>Anything asking for your recovery phrase</li><li>A site that only looks like ours, from a link someone DM'd you</li></ul></div>
+    </div>
+    <div class="tip g">The game never holds your money. SOL and GREEN stay in <b>your</b> wallet, and only you can approve anything leaving it.</div>
+  </section>
+
+  <section class="step" id="signup">
+    <h2><span class="n">8</span>Sign up early</h2>
+    <p class="why">Early sign-up opens <b>Mon Dec 14, 12pm ET</b>. It's free.</p>
+    <ol class="do">
+      <li>Open Simple Farmer (step 6) and connect your wallet (step 7).</li>
+      <li>Enter a <b>referral code</b> from the friend who invited you. The games are invite-only.</li>
+      <li>No code? Tap <b>Match me with a grower</b> and the game pairs you with an active player.</li>
+      <li>That's it. Your wallet now holds your spot and your own referral code to share. No payment yet.</li>
+    </ol>
+    <div class="tip">Post about the game on X and keep the post up until launch, and you earn a free pack after you buy in.</div>
+  </section>
+
+  <section class="step" id="buyin">
+    <h2><span class="n">9</span>Buy into Simple Farmer</h2>
+    <p class="why">Simple Farmer opens <b>Sat Dec 19 at 8pm ET</b>. This is the finish line.</p>
+    <ol class="do">
+      <li>Open Simple Farmer inside Phantom and connect. If you signed up early, you go straight to the buy-in.</li>
+      <li>Tap the buy-in button. The game shows the entry in SOL at the live price.</li>
+      <li>Phantom opens and shows what you're paying. Check it, then tap <b>Approve</b>.</li>
+      <li>A few seconds later your farm is ready. Your <b>Starter Pack</b> opens by itself with your first crop card, and some <b>GREEN</b> lands in your wallet to get you going.</li>
+      <li>Tap your crop card, plant it in the Garden, and it starts earning GREEN right away.</li>
+    </ol>
+    <div class="tip g">Got a free claim code from a friend or a giveaway? Enter it instead of paying, and you get the same farm and starter GREEN.</div>
+  </section>
+
+  <section class="step" id="safe">
+    <h2><span class="n">10</span>Stay safe</h2>
+    <p class="why">Five rules that protect you in every crypto game.</p>
+    <ul class="do">
+      <li><b>Never share your recovery phrase.</b> With anyone. Ever.</li>
+      <li><b>Type greenlifegame.com yourself</b>, or use the links on our official X (@GreenLifeGame) and Telegram.</li>
+      <li><b>Real support never DMs you first.</b> Ask for help in the game (My Profile, Get help) or our Telegram group.</li>
+      <li><b>Read every Phantom popup</b> before you tap Approve.</li>
+      <li><b>Only use money you're comfortable spending on a game.</b> Prices can go up and down, and earnings are never guaranteed.</li>
+    </ul>
+  </section>
+
+  <section class="finish">
+    <h2>You're ready 🌾</h2>
+    <p>One wallet works for all four GreenLifeGame games: Simple Farmer, Mother Lode, GREEN LIFE 420 Edition and Dino Island. Same steps, same wallet, same GREEN.</p>
+    <a class="cta" href="simple-farmer.html">Meet Simple Farmer →</a>
+    <p style="font-size:14px;margin-top:14px">Stuck on a step? Ask in our <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener">Telegram group</a>. Someone will help.</p>
+  </section>
+
+  <p class="foot">Phantom, Coinbase, Kraken and Robinhood are independent companies. GreenLifeGame isn't affiliated with them; they're named as common options. Nothing here is financial advice.</p>
+</div>
+<script src="play-now.js" defer></script>
+</body></html>

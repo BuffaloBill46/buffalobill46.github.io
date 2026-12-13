@@ -462,6 +462,11 @@
   .glg-jump a img{width:56px;height:56px;border-radius:14px;object-fit:cover;display:block;margin:2px auto 4px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   .glg-jump a span{font-weight:800;font-size:13px}
   .glg-jump a{padding:10px 8px 9px}
+  .glg-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+  @media(max-width:640px){.glg-charts{grid-template-columns:1fr}}
+  .glg-charts a{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none}
+  .glg-charts img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;object-position:top}
+  .glg-charts span{display:block;padding:10px 12px;font-weight:800;font-size:13px;color:var(--ink)}
   .glg-jump-hint{font-size:11.5px;color:var(--mut2);margin-top:12px}
   /* Tokenomics band — sits ABOVE the game tiles so the supply story is the
      first real information on the page, not something buried at the bottom. */
@@ -649,6 +654,11 @@
         <h3>FREE LOUNGE FUN</h3>
         <p>Casual mini-games, no entry fee. Not live yet.</p>
       </button>
+    </div>
+    <!-- Promo charts (Dec 13, Cody: "maybe use some of the promo art we have made too"). Same images posted on X. -->
+    <div class="glg-charts">
+      <a href="img/promo/supply-chart.jpg" target="_blank" rel="noopener"><img src="img/promo/supply-chart.jpg" alt="Where all 1 trillion GREEN lives: four game vaults, LP reserve, giveaways and treasury" loading="lazy"><span>Where every token lives ↗</span></a>
+      <a href="img/promo/money-flow-chart.jpg" target="_blank" rel="noopener"><img src="img/promo/money-flow-chart.jpg" alt="Money flow chart: where every payment goes" loading="lazy"><span>Where every payment goes ↗</span></a>
     </div>
   </div>
 </section>

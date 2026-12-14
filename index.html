@@ -529,7 +529,7 @@
   <div class="wrap" style="text-align:center">
     <!-- SIGN UP (Cody, Dec 14: "put a sign up here button that takes them to a game select screen… make it easy"). Opens the
          play-now.js pop-up in sign-up mode: pick a game, connect your wallet on its page. -->
-    <a class="su-btn" href="#signup" data-signup><span class="su-main">✍️ SIGN UP HERE</span><span class="su-sub">Early spots are open · no payment, just your wallet</span></a>
+    <a class="su-btn" href="#signup" data-signup onclick="event.preventDefault(); if (window.glgOpenGames) window.glgOpenGames('signup'); else { const b = document.querySelector('.pn-btn'); if (b) b.click(); }"><span class="su-main">✍️ SIGN UP HERE</span><span class="su-sub">Early spots are open · no payment, just your wallet</span></a>
     <img class="hub-icon" src="img/glg/glg-icon.png" alt="GreenLifeGame">
     <h1 class="wm">GREENLIFEGAME</h1>
     <!-- GREEN contract address (Cody, Dec 13: "make a spot for the CA under greenlifegame"). Empty until the launch mint:
@@ -818,6 +818,6 @@
   });
 })();
 </script>
-<script src="play-now.js" defer></script>
+<script src="play-now.js?v=20261214b" defer></script>
 </body>
 </html>

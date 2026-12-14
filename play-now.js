@@ -45,15 +45,24 @@
     const btn = document.createElement("button"); btn.className = "pn-btn"; btn.type = "button"; btn.textContent = "▶ Play now";
     const social = nav.querySelector(".nav-social"); social ? nav.insertBefore(btn, social) : nav.appendChild(btn);
     const back = document.createElement("div"); back.className = "pn-back"; back.setAttribute("role", "dialog"); back.setAttribute("aria-modal", "true"); back.setAttribute("aria-label", "Pick a game");
-    back.innerHTML = `<div class="pn-box"><div class="pn-head"><h2>Pick a game</h2><button class="pn-x" type="button" aria-label="Close">✕</button></div>
+    back.innerHTML = `<div class="pn-box"><div class="pn-head"><h2 class="pn-title">Pick a game</h2><button class="pn-x" type="button" aria-label="Close">✕</button></div>
+      <div class="pn-signup" style="display:none;font-size:13.5px;line-height:1.5;color:#c9cbd4;margin:-4px 0 14px">Tap a game, then <b>Connect Wallet</b> on its page. That holds your spot and gives you your own referral code. <b>No payment.</b> Sign up for one, two or all three.</div>
       <div class="pn-grid">${GAMES.map((g, i) => `<div class="pn-tile">
         <a class="pn-top" href="${g.url}" target="_blank" rel="noopener"><img src="${g.icon}" alt="${g.name}"><div><div class="pn-name">${g.name}</div><div class="pn-sub">${g.tag}</div><div class="pn-when">${g.when}</div><div class="pn-cd" data-launch="${g.at}">&nbsp;</div></div></a>
-        <div class="pn-row"><a class="pn-open" href="${g.url}" target="_blank" rel="noopener">Open</a><button class="pn-copy" type="button" data-i="${i}">Copy link</button></div></div>`).join("")}</div>
+        <div class="pn-row"><a class="pn-open" href="${g.url}" target="_blank" rel="noopener" data-at="${g.at}">Open</a><button class="pn-copy" type="button" data-i="${i}">Copy link</button></div></div>`).join("")}</div>
       <div class="pn-foot">On a phone, the smoothest way in is your wallet's own browser: tap <b>Copy link</b>, open Phantom, tap the browser tab and paste it. By playing you agree to our <a href="terms.html" style="color:#52e300">Terms &amp; Conditions</a>.</div></div>`;
     document.body.appendChild(back);
-    const open = () => { back.classList.add("on"); back.querySelector(".pn-x").focus(); };
+    // Dec 14 (Cody): the same pop-up doubles as the sign-up picker. Before a game launches its address IS the sign-up page
+    // (connect wallet, no payment), so the buttons say so.
+    const open = (mode) => { const signup = mode === "signup";
+      back.querySelector(".pn-title").textContent = signup ? "Sign up · pick your game" : "Pick a game";
+      back.querySelectorAll(".pn-open").forEach((a) => { a.textContent = Date.now() < Date.parse(a.dataset.at) ? "Sign up →" : "Play →"; });
+      const note = back.querySelector(".pn-signup"); if (note) note.style.display = signup ? "block" : "none";
+      back.classList.add("on"); back.querySelector(".pn-x").focus(); };
+    window.glgOpenGames = open;
     const close = () => { back.classList.remove("on"); btn.focus(); };
-    btn.addEventListener("click", open);
+    btn.addEventListener("click", () => open());
+    document.querySelectorAll("[data-signup]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); open("signup"); }));
     back.addEventListener("click", (e) => { if (e.target === back || e.target.closest(".pn-x")) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && back.classList.contains("on")) close(); });
     back.querySelectorAll(".pn-copy").forEach((b) => b.addEventListener("click", async () => {
@@ -61,7 +70,7 @@
       try { await navigator.clipboard.writeText(url); } catch { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch { /* shown below */ } t.remove(); }
       b.textContent = "✓ Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy link"; b.classList.remove("done"); }, 1800);
     }));
-    if (location.hash === "#play") open();
+    if (location.hash === "#play") open(); if (location.hash === "#signup") open("signup");
   }
   // LAUNCH COUNTDOWN (Cody 2026-12-11): ONE ticker for every element with data-launch="<ISO time>" on the page —
   // the pop-up tiles, the hub pills on index.html and the date boxes on the game pages all read from here.

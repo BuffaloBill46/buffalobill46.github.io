@@ -1,14 +1,13 @@
 /* PLAY NOW — the one way into the games from greenlifegame.com (Cody 2026-12-11).
-   A "Play now" button in the top bar opens a pop-up with the four games. Each tile opens that game's own
+   A "Play now" button in the top bar opens a pop-up with the three games. Each tile opens that game's own
    address, and has a Copy link button so a player can paste it into Phantom's browser (the in-wallet browser is
    where the game connects to the wallet best on a phone). Self-contained: drop
    <script src="play-now.js" defer></script> on any page with the site's <nav> and it adds itself. */
 (() => {
   const GAMES = [
     { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19 · 8pm ET", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
-    { name: "Mother Lode", url: "https://motherlode.greenlifegame.com", icon: "img/mother-lode-brand/mother-lode-icon.jpg", when: "Launches Sun Dec 20 · 8pm ET", at: "2026-12-21T01:00:00Z", tag: "Medium · Farming · Raiding · Marketplace" },
-    { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
-    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Tue Dec 22 · 8pm ET", at: "2026-12-23T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
+    { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Launches Sun Dec 20 · 8pm ET", at: "2026-12-21T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
+    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
   ];
   const css = `
   .pn-btn{flex:none;margin-left:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0a0a0f;background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);box-shadow:0 0 18px rgba(82,227,0,.25)}

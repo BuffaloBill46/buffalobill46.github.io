@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/glg/glg-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Week — GreenLifeGame</title>
+<meta name="description" content="GLG launch week: the GREEN token and Simple Farmer go live Sat Dec 19, GREEN LIFE 420 Edition Sun Dec 20, Dino Island Mon Dec 21, each at 8pm ET. Solana Gaming, Play 2 Earn, one token for every game.">
+<link rel="canonical" href="https://greenlifegame.com/launch.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GreenLifeGame">
+<meta property="og:title" content="Launch Week — GreenLifeGame">
+<meta property="og:description" content="Token + Simple Farmer Dec 19, GREEN LIFE 420 Edition Dec 20, Dino Island Dec 21. Each at 8pm ET. Solana Gaming, Play 2 Earn.">
+<meta property="og:url" content="https://greenlifegame.com/launch.html">
+<meta property="og:image" content="https://greenlifegame.com/img/og/glg.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@GreenLifeGame">
+<meta name="twitter:title" content="Launch Week — GreenLifeGame">
+<meta name="twitter:description" content="Token + Simple Farmer Dec 19, GREEN LIFE 420 Edition Dec 20, Dino Island Dec 21. Each at 8pm ET.">
+<meta name="twitter:image" content="https://greenlifegame.com/img/og/glg.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="glg-site.css?v=3">
+<script>/* Shown inside the home page pop-up: no top bar/footer, links open in the main window. */ if (/[?&]embed=1/.test(location.search)) { document.documentElement.className += " embed"; document.write('<base target="_top">'); }</script>
+<style>
+  :root { --g:#52e300; --b:#4da6ff; --p:#c86bff; --o:#ff6a2e; --gold:#ffd27a; --ink:#f3f7ef; --mut:#9fb3a3; --bg:#07110b; --panel:#0d1a12; --line:#1f3426; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.5; }
+  .bg { background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,106,46,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 40%, rgba(200,107,255,.12), transparent 60%),
+      radial-gradient(900px 600px at 110% 80%, rgba(82,227,0,.12), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 1px, transparent 1px 48px), var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 clamp(16px,4vw,40px); }
+  .eyebrow { font-weight:800; letter-spacing:.22em; font-size:13px; color:var(--g); text-transform:uppercase; }
+  .grad { background:linear-gradient(90deg, var(--o), var(--p), var(--b), var(--g)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1, h2 { font-family:Anton, Impact, sans-serif; font-weight:400; letter-spacing:.01em; margin:0; line-height:.95; text-wrap:balance; }
+  h1 { font-size:clamp(56px, 11vw, 128px); }
+  h2 { font-size:clamp(36px, 6vw, 60px); margin-top:6px; }
+  .lead { color:var(--mut); font-size:clamp(16px,2.2vw,20px); max-width:62ch; margin:14px 0 0; }
+  section { padding:clamp(48px,8vw,84px) 0 0; }
+
+  /* hero */
+  .hero { padding-top:clamp(40px,7vw,72px); text-align:center; }
+  .hero .lead { margin-left:auto; margin-right:auto; }
+  .cd { display:flex; justify-content:center; gap:clamp(8px,2vw,16px); margin-top:28px; flex-wrap:wrap; }
+  .cd div { min-width:clamp(70px,16vw,118px); padding:14px 10px 10px; border-radius:18px; background:rgba(13,26,18,.9); border:2px solid var(--line); }
+  .cd b { display:block; font-family:"JetBrains Mono", monospace; font-size:clamp(30px,6vw,52px); line-height:1; font-variant-numeric:tabular-nums; }
+  .cd span { font-size:12px; letter-spacing:.18em; color:var(--mut); font-weight:800; }
+  .cd-label { margin-top:12px; font-size:14px; color:var(--mut); font-weight:700; }
+  .ctas { display:flex; justify-content:center; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:999px; font-weight:800; text-decoration:none; font-size:15px; }
+  .btn.main { color:#07110b; background:linear-gradient(90deg, var(--p), var(--b), var(--g)); }
+  .btn.ghost { color:var(--ink); border:2px solid var(--line); background:rgba(13,26,18,.8); }
+  .btn:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+
+  /* launch tickets */
+  .tickets { display:grid; gap:16px; margin-top:28px; }
+  .ticket { display:grid; grid-template-columns:150px 1fr auto; align-items:stretch; border-radius:22px; overflow:hidden; background:var(--panel); border:2px solid var(--c); box-shadow:0 0 34px -14px var(--c); position:relative; }
+  .ticket .date { background:var(--c); color:#07110b; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 8px; text-align:center; }
+  .ticket .date .d { font-family:Anton, Impact, sans-serif; font-size:54px; line-height:.9; }
+  .ticket .date .m { font-weight:800; letter-spacing:.14em; font-size:13px; }
+  .ticket .date .t { font-weight:800; font-size:12px; margin-top:4px; opacity:.8; }
+  .ticket .body { padding:18px 22px; border-left:3px dashed rgba(7,17,11,.9); }
+  .ticket .name { font-family:Anton, Impact, sans-serif; font-size:clamp(26px,3.6vw,36px); line-height:1.05; }
+  .ticket .what { color:#d3dfd5; margin-top:4px; font-size:15.5px; }
+  .ticket .tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .ticket .tags span { font-size:12px; font-weight:800; letter-spacing:.06em; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--mut); }
+  .ticket .art { width:150px; background-size:cover; background-position:center; }
+  .ticket .countdown { position:absolute; right:12px; top:10px; font-family:"JetBrains Mono", monospace; font-size:12px; color:#07110b; background:var(--c); padding:2px 9px; border-radius:999px; }
+  .signup { margin-top:18px; padding:16px 20px; border-radius:18px; border:2px dashed var(--g); background:rgba(82,227,0,.06); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .signup b { color:var(--g); }
+  .signup .links { display:flex; gap:8px; flex-wrap:wrap; margin-left:auto; }
+  .signup a { color:var(--ink); text-decoration:none; font-weight:800; font-size:13.5px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); }
+  .signup a:hover { border-color:var(--g); }
+
+  /* plan path */
+  .path { position:relative; margin-top:30px; display:grid; gap:14px; }
+  .step { display:grid; grid-template-columns:56px 1fr; gap:16px; align-items:start; }
+  .step .n { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-family:"JetBrains Mono", monospace; font-size:18px; color:#07110b; background:var(--c); box-shadow:0 0 22px -4px var(--c); }
+  .step .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 20px; }
+  .step .when { font-weight:800; letter-spacing:.14em; font-size:12.5px; color:var(--c); }
+  .step .h { font-family:Anton, Impact, sans-serif; font-size:clamp(22px,3vw,28px); line-height:1.1; margin-top:2px; }
+  .step p { margin:4px 0 0; color:#c9d6cb; font-size:15px; }
+
+  /* token facts */
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin-top:28px; }
+  .fact { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; border-top:4px solid var(--c); }
+  .fact .big { font-family:Anton, Impact, sans-serif; font-size:34px; line-height:1; color:var(--c); }
+  .fact p { margin:8px 0 0; color:#c9d6cb; font-size:14.5px; }
+  .supply { margin-top:22px; }
+  .supply .bar { display:flex; height:46px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .supply .bar div { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12.5px; color:#07110b; white-space:nowrap; overflow:hidden; }
+  .supply .key { display:flex; gap:14px 22px; flex-wrap:wrap; margin-top:10px; font-size:13.5px; color:var(--mut); }
+  .supply .key i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .supply .key b { color:var(--ink); font-family:"JetBrains Mono", monospace; }
+
+  /* referral */
+  .ref { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center; margin-top:26px; }
+  .ref img { width:100%; border-radius:20px; border:1px solid var(--line); display:block; }
+  .ref ul { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .ref li { background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:14px; padding:12px 16px; }
+  .ref li b { color:var(--c); }
+  .warn { margin-top:56px; padding:16px 20px; border-radius:16px; background:rgba(255,210,122,.08); border:1px solid rgba(255,210,122,.4); color:var(--gold); font-weight:700; }
+  footer { padding:46px 0 40px; color:var(--mut); font-size:14px; text-align:center; }
+  footer a { color:var(--mut); }
+  @media (max-width:720px) {
+    .ticket { grid-template-columns:104px 1fr; }
+    .ticket .art { display:none; }
+    .ticket .date .d { font-size:42px; }
+    .ticket .countdown { position:static; display:inline-block; margin-top:8px; }
+    .ref { grid-template-columns:1fr; }
+    .signup .links { margin-left:0; }
+  }
+  .embed nav.glgbar, .embed footer { display:none; }
+  .embed main { padding-bottom:40px; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body class="bg">
+<nav class="glgbar">
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html"><img src="img/glg/glg-icon.png" alt="GreenLifeGame home"><span class="wm">GREENLIFEGAME</span></a>
+    <div class="nav-links"><a href="getting-started.html">🚀 Getting started</a><a href="games.html">🆚 Pick your game</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a></div>
+    <div class="nav-social">
+      <a href="https://x.com/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://t.me/GreenLifeGame" target="_blank" rel="noopener" aria-label="GreenLifeGame on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.44-1.65L1.24 10.8c-1.37.53-1.35 1.3-.23 1.65l5.13 1.6L18.05 6.6c.56-.37 1.07-.17.65.2z"/></svg></a>
+      <details class="glg-menu"><summary aria-label="Menu">☰</summary><div class="glg-menu-box"><a href="index.html">🏠 Home</a><a href="launch.html" aria-current="page">📅 Launch week</a><a href="getting-started.html">🚀 Getting started</a><a href="simple-farmer.html">🌾 Simple Farmer</a><a href="green-life.html">🌿 GREEN LIFE 420 Edition</a><a href="dino-island.html">🦖 Dino Island</a><a href="index.html#wallets">🔍 Public wallets</a>
+      </div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GreenLifeGame · Solana Gaming · Play 2 Earn</div>
+    <h1 class="grad">LAUNCH WEEK</h1>
+    <p class="lead">One token. Three games, one a night. A fixed supply of GREEN, and every GREEN spent in a game is burned.</p>
+    <div class="cd" id="cd" aria-live="polite">
+      <div><b id="cd-d">--</b><span>DAYS</span></div>
+      <div><b id="cd-h">--</b><span>HOURS</span></div>
+      <div><b id="cd-m">--</b><span>MIN</span></div>
+      <div><b id="cd-s">--</b><span>SEC</span></div>
+    </div>
+    <div class="cd-label" id="cd-label">until the GREEN token + Simple Farmer go live · Sat Dec 19, 8pm ET</div>
+    <div class="ctas">
+      <a class="btn main" href="index.html#signup" onclick="return glgSignup(event)">✍️ Early sign-up is open</a>
+      <a class="btn ghost" href="games.html">🆚 Pick your game</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="dates">
+    <div class="eyebrow">The launch dates</div>
+    <h2 id="dates">One game a night, 8pm ET</h2>
+    <div class="tickets">
+      <article class="ticket" style="--c:var(--g)">
+        <div class="date"><span class="m">SAT · DEC</span><span class="d">19</span><span class="t">8PM ET</span></div>
+        <div class="body"><div class="name">GREEN token + Simple Farmer</div><div class="what">The token and its liquidity pool go live, then the first game opens. Rip packs, grow crops, breed, no watering ever.</div>
+          <div class="tags"><span>🔒 1T supply, mint revoked</span><span>🔐 Liquidity locked</span><span>🌾 Breeding never fails</span></div><span class="countdown" data-launch="2026-12-20T01:00:00Z"></span></div>
+        <div class="art" style="background-image:url(img/tiles/simple-farmer.jpg)" role="img" aria-label="Simple Farmer"></div>
+      </article>
+      <article class="ticket" style="--c:var(--p)">
+        <div class="date"><span class="m">SUN · DEC</span><span class="d">20</span><span class="t">8PM ET</span></div>
+        <div class="body"><div class="name">GREEN LIFE 420 Edition</div><div class="what">Grow, breed and harvest strains in 3D grow rooms. Raids, tournaments and a player marketplace.</div>
+          <div class="tags"><span>🧬 Breed Mythicals</span><span>🏠 3D grow rooms</span><span>🔫 Raids</span></div><span class="countdown" data-launch="2026-12-21T01:00:00Z"></span></div>
+        <div class="art" style="background-image:url(img/tiles/green-life.jpg)" role="img" aria-label="GREEN LIFE 420 Edition"></div>
+      </article>
+      <article class="ticket" style="--c:var(--b)">
+        <div class="date"><span class="m">MON · DEC</span><span class="d">21</span><span class="t">8PM ET</span></div>
+        <div class="body"><div class="name">Dino Island</div><div class="what">Hatch, raise and battle dinosaurs. Your free Soulbound dino is yours for life.</div>
+          <div class="tags"><span>🥚 Hatch eggs</span><span>⚔️ Battles</span><span>🦖 Free Soulbound</span></div><span class="countdown" data-launch="2026-12-22T01:00:00Z"></span></div>
+        <div class="art" style="background-image:url(img/tiles/dino-island.jpg)" role="img" aria-label="Dino Island"></div>
+      </article>
+    </div>
+    <div class="signup" id="signup">
+      <div><b>Early sign-up is open now.</b> Connect your wallet to hold your spot and get your referral code. No payment.</div>
+      <div class="links"><a href="https://simplefarmer.greenlifegame.com">🌾 Simple Farmer</a><a href="https://greenlife.greenlifegame.com">🌿 GREEN LIFE 420</a><a href="https://dinoisland.greenlifegame.com">🦖 Dino Island</a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="plan">
+    <div class="eyebrow">The plan</div>
+    <h2 id="plan">After launch week</h2>
+    <div class="path">
+      <div class="step" style="--c:var(--b)"><div class="n">01</div><div class="card"><div class="when">One week after Dino Island</div><div class="h">Soulbound tournaments</div><p>Knockout brackets hosted by GLG.</p></div></div>
+      <div class="step" style="--c:var(--gold)"><div class="n">02</div><div class="card"><div class="when">Dec 30 – Jan 3</div><div class="h">Double emissions weekend</div><p>Every game's daily reward rate doubled for the New Year.</p></div></div>
+      <div class="step" style="--c:var(--p)"><div class="n">03</div><div class="card"><div class="when">2027</div><div class="h">The GLG Lounge</div><p>More on the GLG Lounge after launch week.</p></div></div>
+      <div class="step" style="--c:var(--g)"><div class="n">04</div><div class="card"><div class="when">2027 and on</div><div class="h">More games, no new GREEN</div><p>Funded by GREEN bought back off the market and treasury, never by minting. Some free for fun, some paid-to-enter to keep bots out.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="token">
+    <div class="eyebrow">How GREEN works</div>
+    <h2 id="token">One token for every game</h2>
+    <div class="facts">
+      <div class="fact" style="--c:var(--g)"><div class="big">1 TRILLION</div><p>Minted once. The mint is revoked at launch, so no one can ever make more.</p></div>
+      <div class="fact" style="--c:var(--o)"><div class="big">🔥 BURNED</div><p>Every GREEN spent in a game is burned forever. Packs, breeding, upgrades paid in GREEN.</p></div>
+      <div class="fact" style="--c:var(--b)"><div class="big">🔐 LOCKED</div><p>Liquidity is locked. Upgrades and plots paid in SOL go 100% into that locked liquidity.</p></div>
+      <div class="fact" style="--c:var(--p)"><div class="big">90 / 5 / 5</div><p>Marketplace sales: 90% to the seller, 5% bought back and burned, 5% to the treasury.</p></div>
+    </div>
+    <div class="supply" aria-label="Where the 1 trillion GREEN sits">
+      <div class="bar">
+        <div style="flex:400;background:var(--b)">Dino Island 400B</div>
+        <div style="flex:300;background:var(--p)">GREEN LIFE 300B</div>
+        <div style="flex:200;background:var(--g)">Simple Farmer 200B</div>
+        <div style="flex:50;background:var(--gold)"></div>
+        <div style="flex:25;background:var(--o)"></div>
+        <div style="flex:25;background:#9fb3a3"></div>
+      </div>
+      <div class="key">
+        <span><i style="background:var(--b)"></i>Dino Island game vault <b>400B</b></span>
+        <span><i style="background:var(--p)"></i>GREEN LIFE game vault <b>300B</b></span>
+        <span><i style="background:var(--g)"></i>Simple Farmer game vault <b>200B</b></span>
+        <span><i style="background:var(--gold)"></i>Liquidity <b>50B</b></span>
+        <span><i style="background:var(--o)"></i>Giveaways <b>25B</b></span>
+        <span><i style="background:#9fb3a3"></i>Treasury <b>25B</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ref">
+    <div class="eyebrow">Referrals</div>
+    <h2 id="ref">Who's at the top of the tree</h2>
+    <div class="ref">
+      <img src="img/promo/referral-top3.jpg" alt="The GLG referral tree: #1 Burn Wallet, #2 Team Wallet, #3 Dev Wallet, then every player." loading="lazy">
+      <ul>
+        <li style="--c:var(--o)"><b>🔥 #1 Burn Wallet</b><br>Burns everything it receives.</li>
+        <li style="--c:var(--b)"><b>🏠 #2 Team Wallet</b><br>Only collects referral cuts, used for the next game's reward pools and player rewards.</li>
+        <li style="--c:var(--p)"><b>🛠️ #3 Dev Wallet</b><br>Marketplace support and next game support.</li>
+        <li style="--c:var(--g)"><b>🌾 None of the 3 play the games</b><br>They never farm, so they take nothing from the daily rewards.</li>
+        <li style="--c:var(--g)"><b>🤝 3% · 1% · 0.01%</b><br>Of each claim, 3 levels, then it stops. It comes from the player's own claim, never the game pool. No code? Tap 🎲 "Match me with a grower".</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="warn">⚠️ Only trust the contract address posted by @GreenLifeGame. Anything else is a scam.</div>
+</main>
+
+<footer class="wrap">
+  <div>Every GREEN spent in game is burned. · <a href="https://x.com/GreenLifeGame">@GreenLifeGame</a></div>
+  <div style="font-size:12.5px;margin-top:10px"><a href="terms.html">Terms &amp; Conditions</a> · Play at your own risk</div>
+</footer>
+
+<script>
+// Sign up opens the same Play now game picker as the home page, in sign-up mode. Inside the home page pop-up it
+// closes the pop-up first and opens the picker on the main page (Cody, Dec 17: "they can sign up off that page or the play now page").
+function glgSignup(e) {
+  var w = window;
+  try { if (window.top !== window && window.top.glgOpenGames) w = window.top; } catch (x) {}
+  if (!w.glgOpenGames) return true;
+  e.preventDefault();
+  var pop = w.document.getElementById("lwPop"); if (pop) { var s = pop.querySelector(".lw-skip"); if (s) s.click(); }
+  w.glgOpenGames("signup");
+  return false;
+}
+(function () {
+  var stops = [
+    { at: Date.parse("2026-12-20T01:00:00Z"), label: "until the GREEN token + Simple Farmer go live · Sat Dec 19, 8pm ET" },
+    { at: Date.parse("2026-12-21T01:00:00Z"), label: "until GREEN LIFE 420 Edition goes live · Sun Dec 20, 8pm ET" },
+    { at: Date.parse("2026-12-22T01:00:00Z"), label: "until Dino Island goes live · Mon Dec 21, 8pm ET" }
+  ];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var now = Date.now();
+    var next = stops.filter(function (s) { return s.at > now; })[0];
+    var box = document.getElementById("cd"), lab = document.getElementById("cd-label");
+    if (!next) { box.style.display = "none"; lab.textContent = "All three games are live. Hit Play now."; }
+    else {
+      var t = Math.floor((next.at - now) / 1000);
+      document.getElementById("cd-d").textContent = pad(Math.floor(t / 86400));
+      document.getElementById("cd-h").textContent = pad(Math.floor(t % 86400 / 3600));
+      document.getElementById("cd-m").textContent = pad(Math.floor(t % 3600 / 60));
+      document.getElementById("cd-s").textContent = pad(t % 60);
+      lab.textContent = next.label;
+    }
+    document.querySelectorAll(".countdown[data-launch]").forEach(function (el) {
+      var s = Math.floor((Date.parse(el.getAttribute("data-launch")) - now) / 1000);
+      el.textContent = s <= 0 ? "LIVE" : (Math.floor(s / 86400) ? Math.floor(s / 86400) + "d " : "") + Math.floor(s % 86400 / 3600) + "h " + pad(Math.floor(s % 3600 / 60)) + "m";
+    });
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+<script src="play-now.js?v=20261214b" defer></script>
+</body>
+</html>

@@ -524,12 +524,23 @@
   #glgHub .su-sub{font:700 clamp(11.5px,3vw,13px)/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}
   @keyframes suPulse{0%,100%{box-shadow:0 0 22px rgba(82,227,0,.4),0 0 50px rgba(200,107,255,.2)}50%{box-shadow:0 0 36px rgba(82,227,0,.7),0 0 80px rgba(200,107,255,.35)}}
   @media (prefers-reduced-motion:reduce){#glgHub .su-btn{animation:none}}
+  #glgHub .su-btn{margin-bottom:12px}
+  #glgHub .lw-btn{display:table;margin:0 auto 26px;padding:10px 22px;border-radius:999px;text-decoration:none;color:#eef0f5;font:800 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;border:2px solid rgba(255,255,255,.16);background:rgba(13,26,18,.85)}
+  #glgHub .lw-btn span{color:#9fb3a3;font-weight:700;letter-spacing:0}
+  #glgHub .lw-btn:hover,#glgHub .lw-btn:focus-visible{border-color:#52e300;color:#52e300}
+  #lwPop{position:fixed;inset:0;z-index:200;background:#07110b;display:flex;flex-direction:column}
+  #lwPop iframe{flex:1;width:100%;border:0;display:block}
+  #lwPop .lw-bar{flex:none;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,17,11,.96);border-top:1px solid #1f3426}
+  #lwPop .lw-skip{min-width:min(420px,100%);padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font:900 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#07110b;background:linear-gradient(90deg,#c86bff,#4da6ff,#52e300)}
+  #lwPop .lw-skip:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 </style>
 <section id="glgHub">
   <div class="wrap" style="text-align:center">
     <!-- SIGN UP (Cody, Dec 14: "put a sign up here button that takes them to a game select screen… make it easy"). Opens the
          play-now.js pop-up in sign-up mode: pick a game, connect your wallet on its page. -->
     <a class="su-btn" href="#signup" data-signup onclick="event.preventDefault(); if (window.glgOpenGames) window.glgOpenGames('signup'); else { const b = document.querySelector('.pn-btn'); if (b) b.click(); }"><span class="su-main">✍️ SIGN UP HERE</span><span class="su-sub">Early spots are open · no payment, just your wallet</span></a>
+    <!-- LAUNCH WEEK (Cody, Dec 17: "under sign up button on home page have a launch week button that leads back to the page") -->
+    <a class="lw-btn" href="launch.html" onclick="if (window.glgOpenLaunch) { event.preventDefault(); window.glgOpenLaunch(); }">📅 LAUNCH WEEK <span>· dates &amp; the plan</span></a>
     <img class="hub-icon" src="img/glg/glg-icon.png" alt="GreenLifeGame">
     <h1 class="wm">GREENLIFEGAME</h1>
     <!-- GREEN contract address (Cody, Dec 13: "make a spot for the CA under greenlifegame"). Empty until the launch mint:
@@ -819,5 +830,25 @@
 })();
 </script>
 <script src="play-now.js?v=20261214b" defer></script>
+
+<!-- LAUNCH WEEK POP-UP (Cody, Dec 17: "have the launch page pop up when they come to the site with skip at bottom").
+     Once per browser session, only until Dino Island is live (Dec 22 00:00 ET). ?nolaunch skips it. -->
+<script>
+(function () {
+  function open() {
+    if (document.getElementById("lwPop")) return;
+    var d = document.createElement("div"); d.id = "lwPop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Launch week");
+    d.innerHTML = '<iframe src="launch.html?embed=1" title="Launch week"></iframe><div class="lw-bar"><button type="button" class="lw-skip">Skip → go to the site</button></div>';
+    document.body.appendChild(d); var prev = document.body.style.overflow; document.body.style.overflow = "hidden";
+    function close() { d.remove(); document.body.style.overflow = prev; document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") close(); }
+    d.querySelector(".lw-skip").addEventListener("click", close); document.addEventListener("keydown", esc);
+    d.querySelector(".lw-skip").focus();
+  }
+  window.glgOpenLaunch = open;
+  var seen = false; try { seen = sessionStorage.getItem("glgLaunchSeen") === "1"; sessionStorage.setItem("glgLaunchSeen", "1"); } catch (e) {}
+  if (!seen && Date.now() < Date.parse("2026-12-22T05:00:00Z") && !/[?&]nolaunch/.test(location.search)) open();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "GREEN Coin Test",
+  "symbol": "GRNCOIN",
+  "description": "Devnet test of the spinning GREEN coin logo (GreenLifeGame). Not a real token.",
+  "image": "https://greenlifegame.com/token-test/green-coin.gif",
+  "external_url": "https://greenlifegame.com",
+  "properties": { "files": [ { "uri": "https://greenlifegame.com/token-test/green-coin.gif", "type": "image/gif" } ], "category": "image" },
+  "extensions": { "website": "https://greenlifegame.com", "twitter": "https://x.com/GreenLifeGame", "telegram": "https://t.me/GreenLifeGame" }
+}

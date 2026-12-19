@@ -533,6 +533,21 @@
   #lwPop .lw-bar{flex:none;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,17,11,.96);border-top:1px solid #1f3426}
   #lwPop .lw-skip{min-width:min(420px,100%);padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font:900 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#07110b;background:linear-gradient(90deg,#c86bff,#4da6ff,#52e300)}
   #lwPop .lw-skip:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+  /* PROMOTIONS (Cody, Dec 19: list of promotions under the sign up button, in his numbered order) */
+  #glgHub .promo{max-width:760px;margin:-8px auto 30px;text-align:left}
+  #glgHub .promo h2{margin:0 0 12px;text-align:center;font:900 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;color:#9fb3a3}
+  #glgHub .promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+  #glgHub .promo-card{position:relative;padding:16px 18px 15px;border-radius:16px;background:rgba(13,26,18,.85);border:1px solid rgba(255,255,255,.1)}
+  #glgHub .promo-card .n{position:absolute;top:14px;right:16px;font:900 12px/1 system-ui,sans-serif;color:#5f7365}
+  #glgHub .promo-card h3{margin:0 0 6px;font:900 17px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef0f5}
+  #glgHub .promo-card p{margin:0;color:#b9c6bc;font:500 14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #glgHub .promo-card b{color:#eef0f5}
+  #glgHub .promo-card .tag{display:inline-block;margin-top:9px;padding:3px 10px;border-radius:999px;font:800 11px/1.5 system-ui,sans-serif;letter-spacing:.05em}
+  #glgHub .promo-card.ref{border-color:rgba(200,107,255,.45)} #glgHub .promo-card.ref .tag{background:rgba(200,107,255,.16);color:#d9a6ff}
+  #glgHub .promo-card.burn{border-color:rgba(255,140,40,.45)} #glgHub .promo-card.burn .tag{background:rgba(255,140,40,.14);color:#ffb46b}
+  #glgHub .promo-card.hold{border-color:rgba(77,166,255,.45)} #glgHub .promo-card.hold .tag{background:rgba(77,166,255,.14);color:#8cc6ff}
+  #glgHub .promo-card.stake{border-color:rgba(82,227,0,.4)} #glgHub .promo-card.stake .tag{background:rgba(82,227,0,.12);color:#8eea5a}
+  #glgHub .promo .fine{margin:10px 0 0;text-align:center;color:#7d8f82;font:500 12px/1.5 system-ui,sans-serif}
 </style>
 <section id="glgHub">
   <div class="wrap" style="text-align:center">
@@ -541,6 +556,25 @@
     <a class="su-btn" href="#signup" data-signup onclick="event.preventDefault(); if (window.glgOpenGames) window.glgOpenGames('signup'); else { const b = document.querySelector('.pn-btn'); if (b) b.click(); }"><span class="su-main">✍️ SIGN UP HERE</span><span class="su-sub">Early spots are open · no payment, just your wallet</span></a>
     <!-- LAUNCH WEEK (Cody, Dec 17: "under sign up button on home page have a launch week button that leads back to the page") -->
     <a class="lw-btn" href="launch.html" onclick="if (window.glgOpenLaunch) { event.preventDefault(); window.glgOpenLaunch(); }">📅 LAUNCH WEEK <span>· dates &amp; the plan</span></a>
+    <!-- PROMOTIONS (Cody, Dec 19) — his numbered order. -->
+    <div class="promo" id="promotions">
+      <h2>🎁 PROMOTIONS</h2>
+      <div class="promo-grid">
+        <div class="promo-card ref"><span class="n">1</span><h3>🏆 Referral Contest 2026</h3>
+          <p>The <b>top 3 players with the most referrals</b> win a <b>★ special prize ★</b>. Referrals must be <b>active players</b>, not just sign-ups.</p>
+          <span class="tag">Ends Dec 31, 2026</span></div>
+        <div class="promo-card burn"><span class="n">2</span><h3>🔥 Burn 2026</h3>
+          <p>The <b>top 5 players who burn the most GREEN in game</b> before the end of 2026 get <b>5% of what they burned back in GREEN</b>.</p>
+          <span class="tag">Ends Dec 31, 2026</span></div>
+        <div class="promo-card hold"><span class="n">3</span><h3>💎 30-60-90 Day Hold</h3>
+          <p>Hold your GREEN: <b>no selling, no transfers out</b>. Burning, spending in game and buying more are all fine. <b>30 days 3% · 60 days 3% · 90 days 4%</b>, so holding the full 90 days gets <b>10%</b>. Checked with <b>random snapshots</b>.</p>
+          <span class="tag">Starts at launch</span></div>
+        <div class="promo-card stake"><span class="n">4</span><h3>🌱 Staking</h3>
+          <p>Staking for GREEN holders is <b>coming soon</b>.</p>
+          <span class="tag">Coming soon</span></div>
+      </div>
+      <p class="fine">Prizes are paid in GREEN from the Giveaway wallet, never newly minted. Team wallets can't enter. Full rules on X and Telegram.</p>
+    </div>
     <img class="hub-icon" src="img/glg/glg-icon.png" alt="GreenLifeGame">
     <h1 class="wm">GREENLIFEGAME</h1>
     <!-- GREEN contract address (Cody, Dec 13: "make a spot for the CA under greenlifegame"). Empty until the launch mint:

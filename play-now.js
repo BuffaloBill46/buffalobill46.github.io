@@ -5,8 +5,8 @@
    <script src="play-now.js" defer></script> on any page with the site's <nav> and it adds itself. */
 (() => {
   const GAMES = [
-    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Launches Sat Dec 19 · 8pm ET", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
-    { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Launches Sun Dec 20 · 8pm ET", at: "2026-12-21T01:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
+    { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Live now", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
+    { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Opens 4/20/2027 · 8pm ET", at: "2027-04-21T00:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
     { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
   ];
   const css = `

@@ -7,7 +7,7 @@
   const GAMES = [
     { name: "Simple Farmer", url: "https://simplefarmer.greenlifegame.com", icon: "img/farmer-brand/simple-farmer-icon.png", when: "Live now", at: "2026-12-20T01:00:00Z", tag: "Easy · Farming · Breeding · Marketplace" },
     { name: "GREEN LIFE 420 Edition", url: "https://greenlife.greenlifegame.com", icon: "img/logo.png", when: "Opens 4/20/2027 · 8pm ET", at: "2027-04-21T00:00:00Z", tag: "Hard · Farming · Breeding · Raiding · PvP · Avatars · Marketplace" },
-    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Launches Mon Dec 21 · 8pm ET", at: "2026-12-22T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
+    { name: "Dino Island", url: "https://dinoisland.greenlifegame.com", icon: "img/dino/dino-island-logo.png", when: "Live now · play", at: "2026-12-22T01:00:00Z", tag: "Medium · Collecting · Hatching · Breeding · 3D Battles · Marketplace" },
   ];
   const css = `
   .pn-btn{flex:none;margin-left:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0a0a0f;background:linear-gradient(115deg,#c86bff,#4da6ff,#52e300);box-shadow:0 0 18px rgba(82,227,0,.25)}

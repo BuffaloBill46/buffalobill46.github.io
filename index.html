@@ -556,11 +556,10 @@
 </style>
 <section id="glgHub">
   <div class="wrap" style="text-align:center">
-    <!-- SIGN UP (Cody, Dec 14: "put a sign up here button that takes them to a game select screen… make it easy"). Opens the
-         play-now.js pop-up in sign-up mode: pick a game, connect your wallet on its page. -->
-    <a class="su-btn" href="#signup" data-signup onclick="event.preventDefault(); if (window.glgOpenGames) window.glgOpenGames('signup'); else { const b = document.querySelector('.pn-btn'); if (b) b.click(); }"><span class="su-main">✍️ SIGN UP HERE</span><span class="su-sub">Early spots are open · no payment, just your wallet</span></a>
-    <!-- LAUNCH WEEK (Cody, Dec 17: "under sign up button on home page have a launch week button that leads back to the page") -->
-    <a class="lw-btn" href="launch.html" onclick="if (window.glgOpenLaunch) { event.preventDefault(); window.glgOpenLaunch(); }">📅 LAUNCH WEEK <span>· dates &amp; the plan</span></a>
+    <!-- PLAY NOW (Cody, Dec 22: "remove the sign up for 420 edition. It shouldn't be the first thing people see"). The early
+         sign-up button and the launch-week button were the first thing on the page; Simple Farmer and Dino Island are live now,
+         so the top button opens the game picker in play mode. GREEN LIFE 420 sign-up stays on green-life.html. -->
+    <a class="su-btn" href="#play" onclick="event.preventDefault(); if (window.glgOpenGames) window.glgOpenGames(); else { const b = document.querySelector('.pn-btn'); if (b) b.click(); }"><span class="su-main">▶ PLAY NOW</span><span class="su-sub">Simple Farmer and Dino Island are live · Dino Island is free to play</span></a>
     <!-- PROMOTIONS (Cody, Dec 19) — his numbered order. -->
     <div class="promo" id="promotions">
       <h2>🎁 PROMOTIONS</h2>
@@ -593,7 +592,7 @@
       <button type="button" class="ca-btn" id="caCopy" hidden>⧉ Copy</button>
       <a class="ca-btn ca-scan" id="caScan" target="_blank" rel="noopener" hidden>Solscan ↗</a>
     </div>
-    <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b>. Three play-to-earn games on Solana, three level-ups: Simple Farmer, GREEN LIFE 420 Edition, then Dino Island. Simple Farmer is live, Dino Island opens Mon Dec&nbsp;21 and GREEN LIFE 420 Edition on 4/20/2027. Pick a world below.</p>
+    <p class="hub-sub">One shared token, <b style="color:var(--ink)">$GREEN</b>. Three play-to-earn games on Solana, three level-ups: Simple Farmer, GREEN LIFE 420 Edition, then Dino Island. Simple Farmer and Dino Island are live now, and GREEN LIFE 420 Edition opens on 4/20/2027. Pick a world below.</p>
     <nav class="glg-jump" aria-label="Jump to a game">
       <a href="simple-farmer.html"><img src="img/tiles/simple-farmer.jpg" alt=""><span>Simple Farmer</span><small class="cd" data-launch="2026-12-20T01:00:00Z">Live now</small></a>
       <a aria-disabled="true" tabindex="-1" style="opacity:.45;filter:grayscale(1);cursor:default;pointer-events:none"><img src="img/tiles/mother-lode.jpg" alt=""><span>Mother Lode</span><small>Canceled for now</small></a>

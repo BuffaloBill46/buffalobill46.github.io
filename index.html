@@ -751,6 +751,7 @@
   .wl-stats div{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;min-width:0}
   .wl-stats b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(16px,3.6vw,22px);color:var(--g);font-variant-numeric:tabular-nums}
   .wl-stats span{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+  .wl-checked{text-align:center;color:var(--mut2);font-size:11.5px;margin:8px auto 0;max-width:720px}
   .wl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:720px}
   .wl-links a{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font:800 12px var(--body);display:inline-flex;align-items:center}
   .wl-links a:hover{border-color:var(--g)}
@@ -770,6 +771,7 @@
       <div><b id="wlSupply">…</b><span>GREEN supply left (of 1T)</span></div>
       <div><b>Revoked</b><span>Mint &amp; freeze authority</span></div>
     </div>
+    <p class="wl-checked" id="wlChecked"></p>
     <div class="wl-links">
       <a href="https://dexscreener.com/solana/BREY83kh7BxT1njgo6yytv9maco9bjsWyEFtZqGbKMg9" target="_blank" rel="noopener">📈 DexScreener</a>
       <a href="https://solscan.io/token/CktmocpCDS5M95ySimtkdiDB2kWLLeJxqaTX1CtXhS9t" target="_blank" rel="noopener">🔍 Solscan token</a>
@@ -820,13 +822,20 @@
 </section>
 <script>
 (function(){
-  // Live burn + supply, read from the mint on chain via the green-supply function.
+  // Burn counter (Dec 23): a saved reading the LP keeper takes 3 min after each LP Reserve daily burn and
+  // again 12 h later. Falls back to a live read of the mint if the saved reading is missing.
   var fmt=function(n){ if(n>=1e9) return (n/1e9).toFixed(2)+"B"; if(n>=1e6) return (n/1e6).toFixed(1)+"M"; return Math.round(n).toLocaleString(); };
-  fetch("https://uvwvcioeqxnxahijlbau.supabase.co/functions/v1/green-supply").then(function(r){return r.json();}).then(function(j){
-    var total=parseFloat(j.total); if(!isFinite(total)) return;
+  var ago=function(t){ var m=Math.round((Date.now()-Date.parse(t))/60000); if(m<60) return m+" min ago"; var hr=Math.round(m/60); return hr+(hr==1?" hour":" hours")+" ago"; };
+  var show=function(total, when){
     document.getElementById("wlBurned").textContent=fmt(1e12-total);
     document.getElementById("wlSupply").textContent=fmt(total);
-  }).catch(function(){ document.getElementById("wlBurned").textContent="See Solscan"; document.getElementById("wlSupply").textContent="See Solscan"; });
+    var n=document.getElementById("wlChecked"); if(n) n.textContent= when ? "Checked on chain "+ago(when)+" · updates 3 min after each daily LP Reserve burn and 12 h later" : "Read live from the token on chain";
+  };
+  var live=function(){ return fetch("https://uvwvcioeqxnxahijlbau.supabase.co/functions/v1/green-supply").then(function(r){return r.json();}).then(function(j){ var t=parseFloat(j.total); if(isFinite(t)) show(t,null); }); };
+  fetch("https://uvwvcioeqxnxahijlbau.supabase.co/rest/v1/rpc/burn_snapshot_read",{method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2d3ZjaW9lcXhueGFoaWpsYmF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyOTAzNDIsImV4cCI6MjEwMDg2NjM0Mn0.CNP0GnnvWBsvOeDJj1cqG88S6YtjqgNN3YEwKV1f9HE","Content-Profile":"glg","Content-Type":"application/json"},body:"{}"})
+    .then(function(r){return r.json();}).then(function(j){ var t=parseFloat(j&&j.supply); if(isFinite(t)&&j.checked_at) show(t,j.checked_at); else return live(); })
+    .catch(function(){ return live(); })
+    .catch(function(){ document.getElementById("wlBurned").textContent="See Solscan"; document.getElementById("wlSupply").textContent="See Solscan"; });
 })();
 (function(){
   document.querySelectorAll("#wallets .wl[data-addr]").forEach(function(card){

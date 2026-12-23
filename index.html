@@ -747,14 +747,34 @@
   .wl-power li b,.wl-power p b{color:var(--ink)}
   .wl-power p{margin:8px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
   .wl-note{max-width:720px;margin:16px auto 0;color:var(--mut2);font-size:12px;text-align:center}
+  .wl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:720px;margin:18px auto 0}
+  .wl-stats div{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;min-width:0}
+  .wl-stats b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(16px,3.6vw,22px);color:var(--g);font-variant-numeric:tabular-nums}
+  .wl-stats span{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+  .wl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:720px}
+  .wl-links a{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font:800 12px var(--body);display:inline-flex;align-items:center}
+  .wl-links a:hover{border-color:var(--g)}
   @media (max-width:360px){.wl-row{flex-direction:column}}
 </style>
 <section id="wallets">
   <div class="wrap">
     <div class="wl-head">
-      <span class="wl-tag">Mainnet — active from launch Dec 19</span>
+      <span class="wl-tag">Live on Solana mainnet</span>
       <h2>Public wallets</h2>
       <p>The platform's own wallets. Anyone can look them up on Solscan and see what goes in and out. Check an address here before you trust one posted anywhere else.</p>
+    </div>
+    <!-- Live supply + burn (Dec 23, Cody: "update the public wallet page... add any other solana stuff thats missing").
+         Read from the green-supply edge function, which reads the mint on chain. Burned = 1T minted − current supply. -->
+    <div class="wl-stats" id="wlStats">
+      <div><b id="wlBurned">…</b><span>GREEN burned forever</span></div>
+      <div><b id="wlSupply">…</b><span>GREEN supply left (of 1T)</span></div>
+      <div><b>Revoked</b><span>Mint &amp; freeze authority</span></div>
+    </div>
+    <div class="wl-links">
+      <a href="https://dexscreener.com/solana/BREY83kh7BxT1njgo6yytv9maco9bjsWyEFtZqGbKMg9" target="_blank" rel="noopener">📈 DexScreener</a>
+      <a href="https://solscan.io/token/CktmocpCDS5M95ySimtkdiDB2kWLLeJxqaTX1CtXhS9t" target="_blank" rel="noopener">🔍 Solscan token</a>
+      <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=CktmocpCDS5M95ySimtkdiDB2kWLLeJxqaTX1CtXhS9t" target="_blank" rel="noopener">🌊 Raydium</a>
+      <a href="https://jup.ag/swap/SOL-CktmocpCDS5M95ySimtkdiDB2kWLLeJxqaTX1CtXhS9t" target="_blank" rel="noopener">🪐 Jupiter</a>
     </div>
     <div class="wl-list">
       <div class="wl" data-addr="EUdWaDkCoica9Yg6qVeaySuC9GNvR5RBTUm2F2STTFix"><h3>🏛️ Treasury</h3><p>Shared treasury: its 25B GREEN, 5% of every market fee and its share of game purchases.</p><code>EUdW…TFix</code></div>
@@ -766,14 +786,23 @@
       <div class="wl warn" data-addr="AnWTuRNNS3W9zN61afxHYbEWfKso9HvE9SYaLkVLMFZd"><h3>⛔ Burn marker</h3><p>Top of the referral tree: cuts that reach it are burned by the contract. <b style="color:#ffb3a3">Never send coins here</b>, they are lost, not burned.</p><code>AnWT…MFZd</code></div>
     </div>
 
-    <h3 class="wl-sub">GREEN programs</h3>
-    <p class="wl-subp">The game vaults that hold GREEN. Each one is controlled by its game's program, with no withdraw key for anyone: GREEN only leaves as players' earnings or a burn.</p>
+    <h3 class="wl-sub">GREEN token &amp; game vaults</h3>
+    <p class="wl-subp">Where the GREEN supply sits. Each game vault is controlled by its game's program, with no withdraw key for anyone: GREEN only leaves as players' earnings or a burn.</p>
     <div class="wl-list">
-      <div class="wl"><h3>🌾 Simple Farmer vault</h3><p>200B GREEN, released to Simple Farmer players as they farm.</p><code>Posted at launch</code></div>
-      <div class="wl"><h3>🌿 GREEN LIFE vault</h3><p>300B GREEN, released to GREEN LIFE 420 Edition players as they grow.</p><code>Posted at launch</code></div>
-      <div class="wl"><h3>🦖 Dino Island vault</h3><p>400B GREEN, released to Dino Island players as they play.</p><code>Posted at launch</code></div>
-      <div class="wl"><h3>💚 GREEN token (mint)</h3><p>1T supply, minted once. Mint authority revoked at launch: no new GREEN, ever.</p><code>Posted at launch</code></div>
-      <div class="wl"><h3>🌊 Liquidity pool</h3><p>The GREEN / SOL pool. Liquidity positions are locked so they can't be pulled.</p><code>Posted at launch</code></div>
+      <div class="wl" data-addr="CktmocpCDS5M95ySimtkdiDB2kWLLeJxqaTX1CtXhS9t"><h3>💚 GREEN token (mint)</h3><p>1T minted once. Mint and freeze authority are revoked: no new GREEN can ever be made, and no wallet can be frozen.</p><code>Cktm…hS9t</code></div>
+      <div class="wl" data-addr="BREY83kh7BxT1njgo6yytv9maco9bjsWyEFtZqGbKMg9"><h3>🌊 Liquidity pool</h3><p>GREEN / SOL on Raydium. Launch liquidity is locked with Raydium Burn &amp; Earn, so it can't be pulled.</p><code>BREY…KMg9</code></div>
+      <div class="wl" data-addr="NJs96C8W5ssTK3CSwVunEQMM15DQDJtjfKpMtPYp6ro"><h3>🌾 Simple Farmer vault</h3><p>Started with 200B GREEN, released to Simple Farmer players as they farm.</p><code>NJs9…p6ro</code></div>
+      <div class="wl" data-addr="4MMHBX9dzSCLsKTSSGsW4hna8yHW2aieaEtKGu1yoNU3"><h3>🦖 Dino Island vault</h3><p>Started with 400B GREEN, released to Dino Island players as they play.</p><code>4MMH…oNU3</code></div>
+      <div class="wl" data-addr="HvxVPudqrAMC7GzgzayBaswa3v6Pd4h8Z58eSczbKcNe"><h3>🌿 GREEN LIFE 300B (locked)</h3><p>GREEN LIFE 420 Edition's 300B, locked with Jupiter Lock until Apr 18, 2027, then moved into the game's own vault for its 4/20 launch.</p><code>HvxV…KcNe</code></div>
+      <div class="wl" data-addr="5pu6ufCrsr2fjHoMYnw5juygnegA9Vqz6QhozugLPUVz"><h3>💧 LP Reserve</h3><p>Started with 50B GREEN. It only ever leaves into the liquidity pool (paired with buy-in SOL) or as a 5% daily burn.</p><code>5pu6…PUVz</code></div>
+    </div>
+
+    <h3 class="wl-sub">Game programs</h3>
+    <p class="wl-subp">The on-chain programs that run each game's earnings. Every update to them is public on chain.</p>
+    <div class="wl-list">
+      <div class="wl" data-addr="9Vk7u8952ryz42qKwwcQPiAu4bWS5DL9kSH19h1Pnq14"><h3>🌾 Simple Farmer program</h3><p>Pays Simple Farmer earnings and referral cuts from its vault.</p><code>9Vk7…Pnq14</code></div>
+      <div class="wl" data-addr="FkYneCYknRzWqrjh5AziQ9BHCCP6bJG6qcNzx43ioKcz"><h3>🦖 Dino Island program</h3><p>Pays Dino Island earnings and referral cuts from its vault.</p><code>FkYn…oKcz</code></div>
+      <div class="wl" data-addr="9nUX3o5ygXq9kHQc67FwC3asHFfT9uXKarjuTqfnmGbZ"><h3>💧 LP Reserve program</h3><p>Controls the LP Reserve. No withdraw instruction exists: liquidity or burn only.</p><code>9nUX…mGbZ</code></div>
     </div>
     <!-- Honest limits next to the "no withdraw key" claim (website focus group, Dec 13; Cody: add the box). -->
     <div class="wl-power">
@@ -784,12 +813,21 @@
         <li><b>Spend the treasury and giveaway wallets</b> (listed above) on prizes, liquidity and running costs. Both are public, so anyone can watch them.</li>
         <li><b>Set in-game prices</b>, like pack prices and market floor prices.</li>
       </ul>
-      <p><b>What nobody can do:</b> mint new GREEN (the mint key is revoked at launch), withdraw from a game vault, or take a player's coins or items.</p>
+      <p><b>What nobody can do:</b> mint new GREEN (the mint key is revoked), withdraw from a game vault, or take a player's coins or items.</p>
     </div>
-    <p class="wl-note">Program and vault addresses are created when the games deploy, so they're added here at launch. Only trust addresses shown on this page or posted by @GreenLifeGame.</p>
+    <p class="wl-note">GREEN LIFE 420 Edition's own program and vault are added here when it launches on 4/20/2027. Only trust addresses shown on this page or posted by @GreenLifeGame.</p>
   </div>
 </section>
 <script>
+(function(){
+  // Live burn + supply, read from the mint on chain via the green-supply function.
+  var fmt=function(n){ if(n>=1e9) return (n/1e9).toFixed(2)+"B"; if(n>=1e6) return (n/1e6).toFixed(1)+"M"; return Math.round(n).toLocaleString(); };
+  fetch("https://uvwvcioeqxnxahijlbau.supabase.co/functions/v1/green-supply").then(function(r){return r.json();}).then(function(j){
+    var total=parseFloat(j.total); if(!isFinite(total)) return;
+    document.getElementById("wlBurned").textContent=fmt(1e12-total);
+    document.getElementById("wlSupply").textContent=fmt(total);
+  }).catch(function(){ document.getElementById("wlBurned").textContent="See Solscan"; document.getElementById("wlSupply").textContent="See Solscan"; });
+})();
 (function(){
   document.querySelectorAll("#wallets .wl[data-addr]").forEach(function(card){
     var addr = card.getAttribute("data-addr");
